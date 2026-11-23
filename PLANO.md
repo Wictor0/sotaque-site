@@ -28,6 +28,8 @@ Três coisas que economizam crédito em qualquer bloco:
 - Pede o escopo fechado do briefing. Ampliar no meio obriga a reler tudo.
 - Termina o briefing com "não tira screenshot, eu confiro". Olhar imagem é caro,
   e você confere mais rápido.
+- **Dá push assim que aprovar o bloco.** Em 22/11/2026 a pasta do projeto sumiu do
+  notebook e os blocos S2 e S3, que estavam commitados mas sem push, foram perdidos.
 
 ## Qual modelo pra quê
 
@@ -100,6 +102,13 @@ fazer parecer uma coisa só.
 > servidor local o caminho é /preview/cases.html, e no GitHub Pages é
 > /preview/cases. Roda local e me avisa. Não tira screenshot. Commit no final, sem
 > push.
+>
+> Uma tentativa anterior resolveu assim, e funcionou: ao clicar, a página escurece
+> até #212C29 em cerca de 0,4s e só então troca; a página nova abre escura e
+> clareia; os cubos do loader só aparecem se a carga passar de 0,8s, pra não
+> piscarem numa troca rápida; o botão voltar do navegador também escurece, onde o
+> navegador suporta. Chegar direto pelo link tem que seguir normal, sem cortina
+> presa.
 
 ---
 
@@ -123,6 +132,13 @@ repositório.
 > começar, me diz se algum efeito que você quer fazer precisa do SVG de volta, que
 > está no histórico do git. Roda local e me avisa. Não tira screenshot. Commit no
 > final, sem push.
+>
+> Uma tentativa anterior fez assim: uma pálpebra na cor da pele por cima de cada
+> olho, que desce rápido de vez em quando, com tempos diferentes pra cada um não
+> piscar junto; respiração de 1% nos personagens e 3,5% nos stickers; e o sticker
+> descolando pelo canto de baixo à esquerda no hover. O problema que ficou: no
+> Wictor a pálpebra passava por cima da armação dos óculos. Dessa vez, deixa a
+> pálpebra atrás da armação.
 
 ---
 
