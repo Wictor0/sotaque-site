@@ -77,14 +77,10 @@ if(/\/index\.html$|\.html$/.test(location.pathname)&&history.replaceState){histo
 @media (prefers-reduced-motion:reduce){#intro{display:none}}
 </style>
 <div id="intro" aria-hidden="true">
-<div class="fr" style="--u:url(/assets/intro/adesivos.jpg)"><img src="/assets/intro/adesivos.jpg" alt=""><video muted playsinline preload="auto" src="/assets/intro/adesivos.mp4"></video></div>
-<div class="fr" style="--u:url(/assets/intro/marinho.jpg)"><img src="/assets/intro/marinho.jpg" alt=""><video muted playsinline preload="auto" src="/assets/intro/marinho.mp4"></video></div>
+<div class="fr" style="--u:url(/assets/intro/Grafite.png)"><img src="/assets/intro/Grafite.png" alt=""><video muted playsinline preload="auto" src="/assets/intro/Grafite.mp4"></video></div>
 <div class="fr" style="--u:url(/assets/intro/bolha.jpg)"><img src="/assets/intro/bolha.jpg" alt=""><video muted playsinline preload="auto" src="/assets/intro/bolha.mp4"></video></div>
-<div class="fr" style="--u:url(/assets/intro/ransom.jpg)"><img src="/assets/intro/ransom.jpg" alt=""><video muted playsinline preload="auto" src="/assets/intro/ransom.mp4"></video></div>
+<div class="fr" style="--u:url(/assets/intro/game.png)"><img src="/assets/intro/game.png" alt=""><video muted playsinline preload="auto" src="/assets/intro/game.mp4"></video></div>
 <div class="fr" style="--u:url(/assets/intro/azul.jpg)"><img src="/assets/intro/azul.jpg" alt=""><video muted playsinline preload="auto" src="/assets/intro/azul.mp4"></video></div>
-<div class="fr" style="--u:url(/assets/intro/foto.jpg)"><img src="/assets/intro/foto.jpg" alt=""><video muted playsinline preload="auto" src="/assets/intro/foto.mp4"></video></div>
-<div class="fr" style="--u:url(/assets/intro/terroso.jpg)"><img src="/assets/intro/terroso.jpg" alt=""><video muted playsinline preload="auto" src="/assets/intro/terroso.mp4"></video></div>
-<div class="fr" style="--u:url(/assets/intro/script.jpg)"><img src="/assets/intro/script.jpg" alt=""><video muted playsinline preload="auto" src="/assets/intro/script.mp4"></video></div>
 </div>
 <script>
 (function(){
@@ -102,8 +98,9 @@ function end(){if(over)return;over=true;clearTimeout(t);try{sessionStorage.setIt
  setTimeout(function(){el.remove()},600)}
 function step(){i++;if(i>=fr.length){end();return}show(i);var vv=fr[i].querySelector('video'),d=vv&&!vv.error&&vv.readyState>=1&&vv.duration?vv.duration*1000:340;t=setTimeout(step,i===fr.length-1?Math.max(650,d):d)}
 function geo(){var h=document.querySelector('.hero');if(!h)return;var r=h.getBoundingClientRect();el.style.top=(r.top+window.scrollY)+'px';el.style.height=r.height+'px'}
-function start(){if(over)return;geo();window.addEventListener('resize',geo);show(0);i=0;t=setTimeout(step,340)}
-function wait(n){if(!document.getElementById('boot')||n>80)start();else setTimeout(function(){wait(n+1)},100)}
+function start(){if(over)return;geo();window.addEventListener('resize',geo);show(0);i=0;var v0=fr[0].querySelector('video');t=setTimeout(step,v0&&!v0.error&&v0.readyState>=1&&v0.duration?v0.duration*1000:340)}
+function vready(){return [].slice.call(el.querySelectorAll('video')).every(function(v){return v.error||v.readyState>=3})}
+function wait(n){if((!document.getElementById('boot')&&(vready()||n>60))||n>120)start();else setTimeout(function(){wait(n+1)},100)}
 el.addEventListener('click',end);document.addEventListener('keydown',end);
 wait(0);
 })();
