@@ -500,7 +500,7 @@ a{color:#212C29}a:hover{color:#305A9A}
 .row:hover::before,.row:focus-visible::before{clip-path:inset(0 0 0 0 round 0)}
 .rnum{font:400 22px/1 'Anton',sans-serif;letter-spacing:.04em;transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
 .row:hover .rnum{transform:rotate(-12deg) scale(1.3)}
-.rname{display:block;font-family:'Archivo',sans-serif;font-weight:800;font-stretch:125%;letter-spacing:-.035em;font-size:clamp(40px,5.2vw,82px);line-height:.95;transition:font-stretch .6s cubic-bezier(.2,1,.3,1),letter-spacing .6s,font-weight .6s}
+.rname{display:block;font-family:'Archivo',sans-serif;font-weight:800;font-stretch:125%;letter-spacing:-.035em;font-size:clamp(38px,4.8vw,76px);line-height:.95;transition:font-stretch .6s cubic-bezier(.2,1,.3,1),letter-spacing .6s,font-weight .6s}
 .row:hover .rname{font-stretch:66%;font-weight:900;letter-spacing:-.01em}
 .rmeta{display:flex;flex-direction:column;gap:6px}
 .rsvc{font:800 15px/1.2 'Archivo',sans-serif;font-stretch:110%;text-transform:uppercase;letter-spacing:.03em}
@@ -531,11 +531,11 @@ a{color:#212C29}a:hover{color:#305A9A}
 .pimgs .phc img{position:static;width:46%;height:auto;opacity:1;transform:rotate(-8deg)}
 
 /* faixa final */
-.cnext{position:relative;padding:34px 0 40px;border-top:1px solid rgba(33,44,41,.14)}
+.cnext{position:relative;padding:64px 0 72px;border-top:1px solid rgba(33,44,41,.14)}
 .cnext .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.cnext p{margin:0;font:600 17px/1.3 Archivo,sans-serif;color:var(--ink)}
-.cnext a{display:inline-flex;align-items:center;gap:8px;font:700 15px Archivo,sans-serif;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:2px;transition:gap .25s}
-.cnext a:hover{gap:14px;color:var(--ink)}
+.cnext p{margin:0;font:800 clamp(24px,3vw,38px)/1.1 Archivo,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.cnext a{display:inline-flex;align-items:center;gap:10px;font:700 16px Archivo,sans-serif;color:var(--ink);text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:14px 26px;transition:background .25s,color .25s,gap .25s}
+.cnext a:hover{gap:16px;background:var(--ink);color:var(--cream)}
 
 /* folha de detalhe do case */
 .sheet{position:fixed;inset:0;z-index:96;pointer-events:none;visibility:hidden;transition:visibility 0s .6s}
@@ -618,7 +618,7 @@ a{color:#212C29}a:hover{color:#305A9A}
 .rarr{grid-row:2;grid-column:2;width:46px;height:46px}
 .row.ph .rname{-webkit-text-stroke:1.2px var(--ink)}
 .peek{display:none}
-.cnext{padding:26px 0 32px}
+.cnext{padding:44px 0 52px}
 .sbody{top:10px;border-radius:24px 24px 0 0}
 .stop{padding:30px 0 120px;border-radius:24px 24px 0 0}
 .sClose{right:14px;top:14px;width:50px;height:50px}
