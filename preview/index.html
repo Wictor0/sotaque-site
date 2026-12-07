@@ -71,19 +71,20 @@ if(/\/index\.html$|\.html$/.test(location.pathname)&&history.replaceState){histo
 #intro .fr{position:absolute;inset:0;display:none}
 #intro .fr.on{display:block}
 #intro .fr:before{content:"";position:absolute;inset:-5%;background:var(--u) center/cover;filter:blur(28px) brightness(.9)}
-#intro .fr video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+#intro .fr video{opacity:0;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+#intro .fr video.ok{opacity:1}
 #intro .fr img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
 @media (prefers-reduced-motion:reduce){#intro{display:none}}
 </style>
 <div id="intro" aria-hidden="true">
-<div class="fr" style="--u:url(/assets/intro/adesivos.jpg)"><img src="/assets/intro/adesivos.jpg" alt=""></div>
-<div class="fr" style="--u:url(/assets/intro/marinho.jpg)"><img src="/assets/intro/marinho.jpg" alt=""></div>
-<div class="fr" data-dur="1100" style="--u:url(/assets/intro/bolha.jpg)"><img src="/assets/intro/bolha.jpg" alt=""><video muted playsinline preload="auto" src="/assets/intro/bolha.mp4"></video></div>
-<div class="fr" style="--u:url(/assets/intro/ransom.jpg)"><img src="/assets/intro/ransom.jpg" alt=""></div>
-<div class="fr" style="--u:url(/assets/intro/azul.jpg)"><img src="/assets/intro/azul.jpg" alt=""></div>
-<div class="fr" style="--u:url(/assets/intro/foto.jpg)"><img src="/assets/intro/foto.jpg" alt=""></div>
-<div class="fr" style="--u:url(/assets/intro/terroso.jpg)"><img src="/assets/intro/terroso.jpg" alt=""></div>
-<div class="fr" style="--u:url(/assets/intro/script.jpg)"><img src="/assets/intro/script.jpg" alt=""></div>
+<div class="fr" style="--u:url(/assets/intro/adesivos.jpg)"><img src="/assets/intro/adesivos.jpg" alt=""><video muted playsinline preload="auto" src="/assets/intro/adesivos.mp4"></video></div>
+<div class="fr" style="--u:url(/assets/intro/marinho.jpg)"><img src="/assets/intro/marinho.jpg" alt=""><video muted playsinline preload="auto" src="/assets/intro/marinho.mp4"></video></div>
+<div class="fr" style="--u:url(/assets/intro/bolha.jpg)"><img src="/assets/intro/bolha.jpg" alt=""><video muted playsinline preload="auto" src="/assets/intro/bolha.mp4"></video></div>
+<div class="fr" style="--u:url(/assets/intro/ransom.jpg)"><img src="/assets/intro/ransom.jpg" alt=""><video muted playsinline preload="auto" src="/assets/intro/ransom.mp4"></video></div>
+<div class="fr" style="--u:url(/assets/intro/azul.jpg)"><img src="/assets/intro/azul.jpg" alt=""><video muted playsinline preload="auto" src="/assets/intro/azul.mp4"></video></div>
+<div class="fr" style="--u:url(/assets/intro/foto.jpg)"><img src="/assets/intro/foto.jpg" alt=""><video muted playsinline preload="auto" src="/assets/intro/foto.mp4"></video></div>
+<div class="fr" style="--u:url(/assets/intro/terroso.jpg)"><img src="/assets/intro/terroso.jpg" alt=""><video muted playsinline preload="auto" src="/assets/intro/terroso.mp4"></video></div>
+<div class="fr" style="--u:url(/assets/intro/script.jpg)"><img src="/assets/intro/script.jpg" alt=""><video muted playsinline preload="auto" src="/assets/intro/script.mp4"></video></div>
 </div>
 <script>
 (function(){
@@ -94,12 +95,12 @@ var fr=[].slice.call(el.querySelectorAll('.fr')),i=-1,t,over=false;
 fr.forEach(function(x){var im=new Image();im.src=x.querySelector('img').src});
 var ac=null;try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
 function clack(){if(!ac||ac.state!=='running')return;var T=ac.currentTime,n=ac.sampleRate*.05,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(var j=0;j<n;j++)d[j]=(Math.random()*2-1)*Math.pow(1-j/n,3);var s=ac.createBufferSource();s.buffer=b;var f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=1800;var g=ac.createGain();g.gain.value=.35;s.connect(f);f.connect(g);g.connect(ac.destination);s.start(T);var o=ac.createOscillator(),og=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(140,T);o.frequency.exponentialRampToValueAtTime(55,T+.09);og.gain.setValueAtTime(.3,T);og.gain.exponentialRampToValueAtTime(.001,T+.1);o.connect(og);og.connect(ac.destination);o.start(T);o.stop(T+.11)}
-function show(n){fr.forEach(function(x,k){var on=k===n;x.classList.toggle('on',on);var v=x.querySelector('video');if(v){if(on){try{v.currentTime=0;v.play()}catch(e){}}else v.pause()}});clack()}
+function show(n){fr.forEach(function(x,k){var on=k===n;x.classList.toggle('on',on);var v=x.querySelector('video');if(v){v.addEventListener('error',function(){v.remove()},{once:true});if(on){try{v.currentTime=0;var p=v.play();if(p&&p.then)p.then(function(){v.classList.add('ok')},function(){})}catch(e){}}else v.pause()}});clack()}
 function end(){if(over)return;over=true;clearTimeout(t);try{sessionStorage.setItem('sq-intro','1')}catch(e){}
  el.classList.add('out');
  var w=document.querySelector('.wm');if(w){w.classList.remove('rp');void w.getBoundingClientRect();w.classList.add('rp')}
  setTimeout(function(){el.remove()},600)}
-function step(){i++;if(i>=fr.length){end();return}show(i);t=setTimeout(step,i===fr.length-1?650:(+fr[i].getAttribute('data-dur')||340))}
+function step(){i++;if(i>=fr.length){end();return}show(i);var vv=fr[i].querySelector('video'),d=vv&&!vv.error&&vv.readyState>=1&&vv.duration?vv.duration*1000:340;t=setTimeout(step,i===fr.length-1?Math.max(650,d):d)}
 function geo(){var h=document.querySelector('.hero');if(!h)return;var r=h.getBoundingClientRect();el.style.top=(r.top+window.scrollY)+'px';el.style.height=r.height+'px'}
 function start(){if(over)return;geo();window.addEventListener('resize',geo);show(0);i=0;t=setTimeout(step,340)}
 function wait(n){if(!document.getElementById('boot')||n>80)start();else setTimeout(function(){wait(n+1)},100)}
