@@ -380,6 +380,13 @@ a{color:#212C29}a:hover{color:#305A9A}
 .over{border-radius:52px 60px 0 0 / 48px 56px 0 0;box-shadow:0 -14px 30px rgba(21,27,25,.16),0 -48px 110px rgba(21,27,25,.3)}
 .cases::before{content:"";position:absolute;left:0;right:0;top:0;height:160px;background:linear-gradient(rgba(245,236,220,.09),transparent);border-radius:inherit;pointer-events:none;z-index:1}
 .cases .casesHead{translate:0 calc((1 - var(--e)) * 60px);opacity:clamp(0, calc(var(--e) * 2.2), 1)}
+@media (min-width:981px){
+.cases{padding:5.5vh 0 5vh;min-height:100svh}
+.cases .mega2{font-size:clamp(52px,min(9.4vw,11vh),156px)}
+.cases .casesHead{margin-bottom:max(18px,2.6vh)}
+.cases .panel{aspect-ratio:auto;height:clamp(250px,calc(100svh - 425px),600px)}
+.cases .cname{margin:max(12px,1.8vh) 0 2px}
+}
 /* ===== entradas: marcas, contato, rodapé ===== */
 .logos{--e:0}
 .logos > .wrap{translate:0 calc((1 - clamp(0, var(--e) * 1.4, 1)) * 50px);opacity:clamp(0, calc(var(--e) * 2.2), 1)}
