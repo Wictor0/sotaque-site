@@ -1333,22 +1333,17 @@ class Component extends DCLogic {
     const col = ['/assets/cobogo-cobf0.webp', '/assets/cobogo-cobf1.webp', '/assets/cobogo-cobf2.webp', '/assets/cobogo-cobf3.webp', '/assets/cobogo-cobf4.webp', '/assets/cobogo-cobf5.webp', '/assets/cobogo-cobf6.webp', '/assets/cobogo-cobf7.webp', '/assets/cobogo-cobf8.webp', '/assets/cobogo-cobf9.webp', '/assets/cobogo-cobf10.webp', '/assets/cobogo-cobf11.webp', '/assets/cobogo-cobf12.webp', '/assets/cobogo-cobf13.webp'];
     const bei = ['/assets/cobogo-beigef0.webp', '/assets/cobogo-beigef1.webp', '/assets/cobogo-beigef2.webp', '/assets/cobogo-beigef3.webp', '/assets/cobogo-beigef4.webp', '/assets/cobogo-beigef5.webp', '/assets/cobogo-beigef6.webp', '/assets/cobogo-beigef7.webp', '/assets/cobogo-beigef8.webp', '/assets/cobogo-beigef9.webp', '/assets/cobogo-beigef10.webp', '/assets/cobogo-beigef11.webp', '/assets/cobogo-beigef12.webp', '/assets/cobogo-beigef13.webp'];
     const C = '#F5ECDC';
-    const pats = [
-      () => [0,1,2].flatMap(r => [0,1,2].map(c => `<rect x="${12+c*28}" y="${12+r*28}" width="20" height="20" fill="${C}"/>`)).join(''),
-      () => [[30,30],[70,30],[30,70],[70,70]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="21" fill="${C}"/>`).join(''),
-      () => `<rect x="8" y="8" width="38" height="38" fill="${C}"/><rect x="54" y="8" width="38" height="38" fill="${C}"/><rect x="8" y="54" width="38" height="38" fill="${C}"/><rect x="54" y="54" width="38" height="38" fill="${C}"/>`,
-      () => [0,1,2].flatMap(r => [0,1,2].map(c => `<circle cx="${20+c*30}" cy="${20+r*30}" r="11" fill="${C}"/>`)).join(''),
-      () => `<path d="M50 6 94 50 50 94 6 50Z" fill="${C}"/><path d="M50 26 74 50 50 74 26 50Z" fill="BG"/><circle cx="50" cy="50" r="8" fill="${C}"/>`,
-      () => `<path d="M38 8h24v30h30v24H62v30H38V62H8V38h30Z" fill="${C}"/>`,
-      () => `<rect x="8" y="8" width="84" height="84" fill="${C}"/><rect x="22" y="22" width="56" height="56" fill="BG"/><rect x="36" y="36" width="28" height="28" fill="${C}"/>`,
-      () => `<path d="M50 4C54 32 68 46 96 50 68 54 54 68 50 96 46 68 32 54 4 50 32 46 46 32 50 4Z" fill="${C}"/>`,
-      () => `<circle cx="50" cy="50" r="40" fill="${C}"/><circle cx="50" cy="50" r="26" fill="BG"/><circle cx="50" cy="50" r="12" fill="${C}"/>`,
-      () => [8,30,52,74].map(y => `<rect x="8" y="${y}" width="84" height="18" fill="${C}"/>`).join('')
-    ];
-    const bgs = ['#305A9A', '#76AFF3', '#F84A48', '#E5CB5A', '#B1AED9', '#F2673C', '#2863D8'];
-    const tile = (p, b) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${bgs[b]}"/>${pats[p]().split('BG').join(bgs[b])}</svg>`);
+    const svg = (bg, body) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${bg}"/>${body}</svg>`);
+    const q = `<path d="M8 8H46V32A14 14 0 0 1 32 46H8Z" fill="${C}"/>`;
+    const fix = {
+      1: svg('#76AFF3', q + `<g transform="matrix(-1 0 0 1 100 0)">${q}</g><g transform="matrix(1 0 0 -1 0 100)">${q}</g><g transform="matrix(-1 0 0 -1 100 100)">${q}</g><circle cx="50" cy="50" r="8" fill="${C}"/>`),
+      5: svg('#B1AED9', [7, 25, 43, 61, 79].map(y => `<path d="M8 ${y + 7}L15 ${y}H85L92 ${y + 7}L85 ${y + 14}H15Z" fill="${C}"/>`).join('')),
+      11: svg('#E5CB5A', [12, 40, 68].map(x => `<rect x="${x}" y="10" width="20" height="80" rx="10" fill="${C}"/>`).join('')),
+      12: svg('#B1AED9', [[33, 33], [67, 33], [33, 67], [67, 67]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="26" fill="${C}"/>`).join('') + [[33, 33], [67, 33], [33, 67], [67, 67]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="19" fill="#B1AED9"/>`).join('') + `<rect x="30" y="30" width="40" height="40" fill="#B1AED9"/>`),
+      13: svg('#F2673C', [[0, 0], [100, 0], [0, 100], [100, 100]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="40" fill="${C}"/><circle cx="${p[0]}" cy="${p[1]}" r="30" fill="#F2673C"/><circle cx="${p[0]}" cy="${p[1]}" r="20" fill="${C}"/>`).join('') + `<path d="M50 34 66 50 50 66 34 50Z" fill="${C}"/>`)
+    };
     const strip = [];
-    for (let i = 0; i < 28; i++) strip.push({ a: tile(i % pats.length, (i * 3 + (i >= 14 ? 1 : 0)) % bgs.length) });
+    for (let i = 0; i < 28; i++) { const k = i % 14; strip.push({ a: fix[k] || col[k] }); }
     const wall = [];
     for (let i = 0; i < 60; i++) {
       const r = Math.floor(i / 12), c = i % 12, k = (c * 3 + r * 5) % 14;
