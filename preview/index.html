@@ -410,14 +410,17 @@ a{color:#212C29}a:hover{color:#305A9A}
 /* grão risograph nas áreas coloridas */
 .band::after{content:"";position:absolute;inset:0;background:url(/assets/grain.jpg) 0 0/380px;mix-blend-mode:multiply;opacity:.3;pointer-events:none;border-radius:inherit}
 .ctaCard::before{content:"";position:absolute;inset:0;z-index:-1;background:url(/assets/grain.jpg) 0 0/380px;mix-blend-mode:multiply;opacity:.3;pointer-events:none;border-radius:inherit}
-/* fotos recortadas na hero */
-.cut{position:absolute;z-index:0;width:var(--w);rotate:var(--r);filter:drop-shadow(3px 0 0 var(--cream)) drop-shadow(-3px 0 0 var(--cream)) drop-shadow(0 3px 0 var(--cream)) drop-shadow(0 -3px 0 var(--cream)) drop-shadow(0 12px 14px rgba(0,0,0,.35));animation:cutIn .7s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(1.6s + var(--i) * .12s);transition:rotate .35s,scale .35s}
-.cut img{display:block;width:100%;aspect-ratio:var(--ar,4/5);object-fit:cover;clip-path:var(--cp)}
-.cut:hover{rotate:0deg;scale:1.06;z-index:3}
-.wmMove{position:relative;z-index:1}
-@keyframes cutIn{from{opacity:0;scale:.6;translate:0 30px}to{opacity:1;scale:1;translate:0 0}}
-@media (max-width:700px){.cut{--w:calc(var(--w0) * .55)!important}.cut.nm{display:none}}
-@media (prefers-reduced-motion:reduce){.cut{animation:none}}
+/* fotos em duotone dentro das letras */
+.wm .pS,.wm .pO,.wm .pT,.wm .pA,.wm .pQ,.wm .pU,.wm .pE{animation:phL 36s steps(1,end) infinite;animation-delay:calc(var(--k) * -5.1s)}
+.wm .pS{--k:0}.wm .pO{--k:1}.wm .pT{--k:2}.wm .pA{--k:3}.wm .pQ{--k:4}.wm .pU{--k:5}.wm .pE{--k:6}
+@keyframes phL{
+0%,8%{}
+8.01%,16%{fill:url(#phC)}16.01%,33%{}
+33.01%,41%{fill:url(#phW)}41.01%,58%{}
+58.01%,66%{fill:url(#phD1)}66.01%,83%{}
+83.01%,91%{fill:url(#phD2)}91.01%,100%{}}
+.paused .wm path{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.wm .pS,.wm .pO,.wm .pT,.wm .pA,.wm .pQ,.wm .pU,.wm .pE{animation:none}}
 .stackWrap{position:relative}
 
 /* ===== canvas (sem rolagem) ===== */
@@ -558,20 +561,21 @@ a{color:#212C29}a:hover{color:#305A9A}
 
 <section id="topo" class="hero" data-sc="out" data-theme="hero" data-pbg="#F5ECDC" aria-label="Sotaque">
 <div class="heroPanel">
-<div aria-hidden="true">
-<span class="cut" style="left:3%;top:12%;--w:200px;--w0:200px;--r:-7deg;--i:0;--cp:polygon(3% 6%,38% 0,70% 4%,100% 2%,97% 38%,100% 70%,96% 100%,60% 95%,30% 100%,0 96%,4% 60%,0 30%)"><img src="/assets/fotos/cecilia-mar.jpg" alt="" loading="lazy" style="--ar:4/3"></span>
-<span class="cut" style="left:79%;top:9%;--w:170px;--w0:170px;--r:6deg;--i:1;--cp:polygon(0 3%,30% 0,62% 5%,97% 0,100% 33%,96% 66%,100% 97%,66% 100%,34% 95%,3% 100%,5% 66%,0 35%)"><img src="/assets/fotos/wictor-selfie.jpg" alt="" loading="lazy" style="--ar:3/4"></span>
-<span class="cut" style="left:1%;top:62%;--w:230px;--w0:230px;--r:5deg;--i:2;--cp:polygon(2% 0,36% 5%,68% 0,100% 4%,96% 40%,100% 75%,97% 100%,64% 94%,32% 100%,0 95%,5% 55%)"><img src="/assets/fotos/dupla-sp.jpg" alt="" loading="lazy" style="--ar:4/3"></span>
-<span class="cut" style="left:85%;top:58%;--w:165px;--w0:165px;--r:-6deg;--i:3;--cp:polygon(4% 2%,40% 0,75% 5%,100% 0,95% 40%,100% 72%,94% 100%,58% 96%,25% 100%,0 94%,4% 62%,0 28%)"><img src="/assets/fotos/wictor-festival.jpg" alt="" loading="lazy" style="--ar:3/4"></span>
-<span class="cut nm" style="left:21%;top:74%;--w:150px;--w0:150px;--r:-4deg;--i:4;--cp:polygon(0 4%,35% 0,70% 6%,100% 2%,96% 45%,100% 98%,64% 94%,30% 100%,4% 96%,6% 50%)"><img src="/assets/fotos/dupla-balada.jpg" alt="" loading="lazy" style="--ar:3/4"></span>
-<span class="cut nm" style="left:66%;top:74%;--w:195px;--w0:195px;--r:4deg;--i:5;--cp:polygon(3% 0,40% 6%,72% 0,98% 5%,100% 50%,95% 100%,58% 95%,26% 100%,0 96%,5% 52%)"><img src="/assets/fotos/camisetas.jpg" alt="" loading="lazy" style="--ar:4/3"></span>
-<span class="cut nm" style="left:64%;top:2%;--w:110px;--w0:110px;--r:-9deg;--i:6;--cp:polygon(0 4%,40% 0,100% 5%,96% 50%,100% 96%,55% 100%,0 95%,5% 50%)"><img src="/assets/fotos/cecilia-paraty.jpg" alt="" loading="lazy" style="--ar:3/4"></span>
-</div>
 <h1 class="sr">Sotaque, agência criativa de branding, social media, marketing digital e software em Recife</h1>
 <div class="wmMove">
 <div class="{{wmCls}}">
 <button type="button" class="wmBtn" onClick="{{nextAccent}}" onMouseEnter="{{wmIn}}" onMouseLeave="{{wmOut}}" aria-label="Sotaque — clique para mudar o sotaque da marca">
 <svg class="wm" viewBox="-10 -10 1258 320" aria-hidden="true">
+<defs aria-hidden="true">
+<filter id="fC" style="color-interpolation-filters:sRGB"><feColorMatrix type="matrix" values=".33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 1 0"></feColorMatrix><feComponentTransfer><feFuncR type="table" tableValues=".48 1"></feFuncR><feFuncG type="table" tableValues=".09 .85"></feFuncG><feFuncB type="table" tableValues=".15 .77"></feFuncB></feComponentTransfer></filter>
+<filter id="fW" style="color-interpolation-filters:sRGB"><feColorMatrix type="matrix" values=".33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 1 0"></feColorMatrix><feComponentTransfer><feFuncR type="table" tableValues=".08 .75"></feFuncR><feFuncG type="table" tableValues=".19 .86"></feFuncG><feFuncB type="table" tableValues=".37 1"></feFuncB></feComponentTransfer></filter>
+<filter id="fD1" style="color-interpolation-filters:sRGB"><feColorMatrix type="matrix" values=".33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 1 0"></feColorMatrix><feComponentTransfer><feFuncR type="table" tableValues=".23 .95"></feFuncR><feFuncG type="table" tableValues=".23 .93"></feFuncG><feFuncB type="table" tableValues=".48 1"></feFuncB></feComponentTransfer></filter>
+<filter id="fD2" style="color-interpolation-filters:sRGB"><feColorMatrix type="matrix" values=".33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 1 0"></feColorMatrix><feComponentTransfer><feFuncR type="table" tableValues=".48 1"></feFuncR><feFuncG type="table" tableValues=".35 .95"></feFuncG><feFuncB type="table" tableValues="0 .6"></feFuncB></feComponentTransfer></filter>
+<pattern id="phC" width="1" height="1" patternContentUnits="objectBoundingBox"><image href="/assets/fotos/cecilia-mar.jpg" width="1" height="1" preserveAspectRatio="xMidYMid slice" filter="url(#fC)"></image></pattern>
+<pattern id="phW" width="1" height="1" patternContentUnits="objectBoundingBox"><image href="/assets/fotos/wictor-selfie.jpg" width="1" height="1" preserveAspectRatio="xMidYMid slice" filter="url(#fW)"></image></pattern>
+<pattern id="phD1" width="1" height="1" patternContentUnits="objectBoundingBox"><image href="/assets/fotos/dupla-sp.jpg" width="1" height="1" preserveAspectRatio="xMidYMid slice" filter="url(#fD1)"></image></pattern>
+<pattern id="phD2" width="1" height="1" patternContentUnits="objectBoundingBox"><image href="/assets/fotos/dupla-balada.jpg" width="1" height="1" preserveAspectRatio="xMidYMid slice" filter="url(#fD2)"></image></pattern>
+</defs>
 <g class="mv mS"><g class="mk"><g class="in"><path class="pS" d="M 63.38 57.10 C 65.70 65.99 69.07 73.93 73.49 80.93 H 73.50 C 79.35 94.00 113.50 119.12 130.45 115.68 C 133.72 115.01 136.29 113.27 136.29 113.27 C 158.13 96.66 180.69 77.47 196.01 54.52 C 196.37 53.97 196.79 53.40 197.19 52.82 C 197.95 51.76 198.71 50.71 199.15 49.83 C 205.46 37.23 193.75 25.37 189.09 25.37 L 20.32 25.05 C 8.62 25.03 0.73 35.13 0.65 45.79 C 0.63 48.00 0.62 50.14 0.62 52.25 C 0.61 55.43 0.60 58.53 0.54 61.66 C 0.43 67.38 0.36 72.54 0.50 78.21 C 0.60 82.67 2.58 90.11 2.58 90.11 C 3.57 93.99 4.38 96.60 6.05 100.22 C 16.15 122.06 25.59 130.93 45.69 142.38 L 51.55 145.73 C 57.13 148.91 62.44 150.28 66.92 151.45 C 73.01 153.02 77.58 154.21 79.22 158.95 C 80.85 163.65 77.73 165.92 74.41 165.64 C 69.87 165.25 65.67 164.50 61.60 163.33 L 54.21 161.21 C 47.03 159.15 40.29 155.63 33.89 151.95 C 26.08 147.46 19.39 142.23 12.72 136.35 L 5.70 130.16 C 4.61 129.20 2.72 128.97 1.88 129.51 C 1.21 129.94 0.00 131.53 0.00 132.49 V 138.78 L 0.03 245.98 C 0.03 254.69 12.41 266.19 20.22 266.17 L 157.23 265.94 C 163.31 265.93 169.02 263.69 174.21 260.65 C 137.16 224.69 134.54 174.44 147.45 141.04 C 144.31 139.67 141.30 138.40 138.56 137.25 C 138.56 137.25 117.85 129.69 115.04 128.83 C 93.78 122.27 70.21 104.66 61.07 84.50 C 57.57 77.17 54.79 69.53 52.69 61.56 C 52.09 55.12 59.16 50.74 63.38 57.10Z" fill-rule="evenodd"></path></g></g></g>
 <g class="mv mO"><g class="mk"><g class="in"><path class="pO" d="M 343.31 244.18 C 323.44 271.31 291.35 288.92 255.14 288.92 C 194.81 288.92 145.90 240.01 145.90 179.68 C 145.90 119.35 194.81 70.44 255.14 70.44 C 310.05 70.44 355.49 110.95 363.22 163.71 C 343.97 191.73 336.85 212.89 343.31 244.18Z M 319.21 246.59 C 321.39 249.17 321.05 253.03 318.46 255.20 C 315.87 257.38 312.01 257.04 309.84 254.45 L 190.91 112.71 C 188.73 110.12 189.07 106.26 191.66 104.09 C 194.25 101.92 198.11 102.25 200.28 104.84 L 319.21 246.59Z" fill-rule="evenodd"></path></g></g></g>
 <g class="mv mT"><g class="mk"><g class="in"><path class="pT" d="M 561.19 27.51 H 743.11 V 76.39 L 549.39 77.32 H 519.68 C 519.43 77.32 518.24 78.54 517.83 78.98 C 509.64 87.61 502.41 96.92 494.36 106.34 L 444.89 164.18 L 427.10 186.53 C 423.85 190.62 412.73 205.17 419.53 208.50 C 424.29 210.85 431.71 201.85 435.48 197.52 L 474.86 152.25 C 475.69 151.30 476.29 150.37 477.36 150.45 C 478.00 150.49 478.95 150.76 479.75 151.45 L 524.76 189.95 C 518.37 198.36 513.48 204.18 507.60 211.24 C 490.49 231.82 472.45 250.87 452.61 268.77 C 436.23 283.56 415.10 290.47 393.45 286.81 C 385.12 285.40 378.52 282.23 371.63 277.82 C 357.95 269.08 348.39 255.94 346.01 239.50 C 344.54 229.38 343.59 222.39 344.90 214.50 C 348.72 191.48 357.00 176.82 372.11 157.87 L 400.75 121.94 L 416.88 103.05 L 439.06 77.36 H 386.85 C 386.85 59.84 386.85 43.65 386.85 26.61 H 486.07 L 508.32 3.15 L 562.49 3.15 C 560.76 3.15 583.88 3.87 580.23 5.83 L 561.19 27.51Z" fill-rule="evenodd"></path></g></g></g>
