@@ -188,12 +188,9 @@ a{color:#212C29}a:hover{color:#305A9A}
 @keyframes bob{50%{transform:translateY(8px)}}
 
 /* ===== faixa cobogó (ola) ===== */
-.tiles{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));perspective:900px;margin-top:-1px}
-.tl{position:relative;aspect-ratio:1/1;transform-style:preserve-3d;animation:ola 6s ease-in-out infinite}
-.tl img{position:absolute;inset:0;width:100%;height:100%;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.tl img.bk{display:none}
-.tl:hover{animation-play-state:paused}
-@keyframes ola{0%,10%,36%,100%{transform:none}23%{transform:translateY(-14px) scale(1.06)}}
+.tiles{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));margin-top:-1px}
+.tl{aspect-ratio:1/1}
+.tl img{width:100%;height:100%;display:block}
 
 /* ===== frase cinética (pinned) ===== */
 .pin{position:relative;height:1950px;--p:0}
@@ -208,7 +205,6 @@ a{color:#212C29}a:hover{color:#305A9A}
 .ks2{right:7%;bottom:12%;--sp:clamp(0, calc((var(--p) - .55) * 8), 1);width:160px}
 .ks4{right:12%;top:10%;--sp:clamp(0, calc((var(--p) - .32) * 8), 1);width:140px;transform:scale(var(--sp)) rotate(8deg)}
 .ks5{left:11%;bottom:14%;--sp:clamp(0, calc((var(--p) - .75) * 8), 1);width:96px;transform:scale(var(--sp)) rotate(-6deg)}
-.ks3{left:48%;top:8%;--sp:clamp(0, calc((var(--p) - .9) * 10), 1);width:54px}
 .kbody{font-size:19px;line-height:1.5;max-width:470px;text-align:center;margin:56px auto 0;opacity:clamp(0, calc((var(--p) - .9) * 10), 1);transform:translateY(calc((1 - clamp(0, calc((var(--p) - .9) * 10), 1)) * 30px))}
 
 /* ===== faixas ===== */
@@ -446,8 +442,8 @@ a{color:#212C29}a:hover{color:#305A9A}
 .heroBar{left:18px;right:18px;bottom:26px;align-items:center}
 .tip{font-size:19px}
 .scrollCue{font-size:18px}
-.tiles{grid-template-columns:repeat(7,minmax(0,1fr))}
-.tiles .tl:nth-child(n+8){display:none}
+.tiles{grid-template-columns:repeat(14,minmax(0,1fr))}
+.tiles .tl:nth-child(n+15){display:none}
 .pin{height:1700px}
 .kline{font-size:clamp(30px,9.4vw,52px);padding:0 14px}
 
@@ -577,7 +573,7 @@ a{color:#212C29}a:hover{color:#305A9A}
 
 <div class="tiles" data-theme="light" data-pbg="#F5ECDC" aria-hidden="true">
 <sc-for list="{{strip}}" as="t" hint-placeholder-count="14">
-<div class="tl" style="animation-delay: {{t.d}}s"><img src="{{t.a}}" alt=""><img class="bk" src="{{t.b}}" alt=""></div>
+<div class="tl"><img src="{{t.a}}" alt=""></div>
 </sc-for>
 </div>
 
@@ -587,7 +583,6 @@ a{color:#212C29}a:hover{color:#305A9A}
 <img class="kstick ks4" src="/assets/pet_iara.webp" alt="" aria-hidden="true">
 <img class="kstick ks2" src="/assets/pet_blackcat.webp" alt="" aria-hidden="true">
 <img class="kstick ks5" src="/assets/pet_pug.webp" alt="" aria-hidden="true">
-<svg class="kstick ks3" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0C21 13 27 19 40 20C27 21 21 27 20 40C19 27 13 21 0 20C13 19 19 13 20 0Z" fill="#B1AED9"></path></svg>
 <p class="wide kline l1" aria-hidden="true">
 <sc-for list="{{k1}}" as="w" hint-placeholder-count="5">
 <span class="kw"><sc-for list="{{w.cs}}" as="c" hint-placeholder-count="4"><span class="ch" style="--dx: {{c.dx}}; --dy: {{c.dy}}; --r: {{c.r}}; --of: {{c.of}}">{{c.t}}</span></sc-for></span>
@@ -1337,8 +1332,23 @@ class Component extends DCLogic {
     const wordsB = ['Branding', 'Social media', 'Marketing digital', 'Software', 'Design', 'Estratégia', 'Branding', 'Social media', 'Marketing digital', 'Software', 'Design', 'Estratégia'];
     const col = ['/assets/cobogo-cobf0.webp', '/assets/cobogo-cobf1.webp', '/assets/cobogo-cobf2.webp', '/assets/cobogo-cobf3.webp', '/assets/cobogo-cobf4.webp', '/assets/cobogo-cobf5.webp', '/assets/cobogo-cobf6.webp', '/assets/cobogo-cobf7.webp', '/assets/cobogo-cobf8.webp', '/assets/cobogo-cobf9.webp', '/assets/cobogo-cobf10.webp', '/assets/cobogo-cobf11.webp', '/assets/cobogo-cobf12.webp', '/assets/cobogo-cobf13.webp'];
     const bei = ['/assets/cobogo-beigef0.webp', '/assets/cobogo-beigef1.webp', '/assets/cobogo-beigef2.webp', '/assets/cobogo-beigef3.webp', '/assets/cobogo-beigef4.webp', '/assets/cobogo-beigef5.webp', '/assets/cobogo-beigef6.webp', '/assets/cobogo-beigef7.webp', '/assets/cobogo-beigef8.webp', '/assets/cobogo-beigef9.webp', '/assets/cobogo-beigef10.webp', '/assets/cobogo-beigef11.webp', '/assets/cobogo-beigef12.webp', '/assets/cobogo-beigef13.webp'];
+    const C = '#F5ECDC';
+    const pats = [
+      () => [0,1,2].flatMap(r => [0,1,2].map(c => `<rect x="${12+c*28}" y="${12+r*28}" width="20" height="20" fill="${C}"/>`)).join(''),
+      () => [[30,30],[70,30],[30,70],[70,70]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="21" fill="${C}"/>`).join(''),
+      () => `<rect x="8" y="8" width="38" height="38" fill="${C}"/><rect x="54" y="8" width="38" height="38" fill="${C}"/><rect x="8" y="54" width="38" height="38" fill="${C}"/><rect x="54" y="54" width="38" height="38" fill="${C}"/>`,
+      () => [0,1,2].flatMap(r => [0,1,2].map(c => `<circle cx="${20+c*30}" cy="${20+r*30}" r="11" fill="${C}"/>`)).join(''),
+      () => `<path d="M50 6 94 50 50 94 6 50Z" fill="${C}"/><path d="M50 26 74 50 50 74 26 50Z" fill="BG"/><circle cx="50" cy="50" r="8" fill="${C}"/>`,
+      () => `<path d="M38 8h24v30h30v24H62v30H38V62H8V38h30Z" fill="${C}"/>`,
+      () => `<rect x="8" y="8" width="84" height="84" fill="${C}"/><rect x="22" y="22" width="56" height="56" fill="BG"/><rect x="36" y="36" width="28" height="28" fill="${C}"/>`,
+      () => `<path d="M50 4C54 32 68 46 96 50 68 54 54 68 50 96 46 68 32 54 4 50 32 46 46 32 50 4Z" fill="${C}"/>`,
+      () => `<circle cx="50" cy="50" r="40" fill="${C}"/><circle cx="50" cy="50" r="26" fill="BG"/><circle cx="50" cy="50" r="12" fill="${C}"/>`,
+      () => [8,30,52,74].map(y => `<rect x="8" y="${y}" width="84" height="18" fill="${C}"/>`).join('')
+    ];
+    const bgs = ['#305A9A', '#76AFF3', '#F84A48', '#E5CB5A', '#B1AED9', '#F2673C', '#2863D8'];
+    const tile = (p, b) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${bgs[b]}"/>${pats[p]().split('BG').join(bgs[b])}</svg>`);
     const strip = [];
-    for (let i = 0; i < 14; i++) strip.push({ a: col[i], b: col[(i + 5) % 14], d: (i * 0.14).toFixed(2) });
+    for (let i = 0; i < 28; i++) strip.push({ a: tile(i % pats.length, (i * 3 + (i >= 14 ? 1 : 0)) % bgs.length) });
     const wall = [];
     for (let i = 0; i < 60; i++) {
       const r = Math.floor(i / 12), c = i % 12, k = (c * 3 + r * 5) % 14;
