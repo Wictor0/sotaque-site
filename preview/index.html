@@ -299,9 +299,16 @@ a{color:#212C29}a:hover{color:#305A9A}
 /* ===== marcas ===== */
 .logos{padding:60px 0 70px;text-align:center;overflow:hidden;position:relative}
 .logosH{font-size:clamp(34px,3.8vw,56px);line-height:1;margin:0}
-.lrow{display:inline-flex;gap:80px;align-items:center;padding-right:80px;margin-top:44px;will-change:transform}
-.lg{white-space:nowrap;opacity:.88;transition:opacity .2s,transform .3s;width:auto;flex:none;display:block}
-.lg:hover{opacity:1;transform:scale(1.1) rotate(-4deg)}
+.mkgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:48px;text-align:left}
+.mk{--lt:clamp(0, calc(var(--e) * 2.4 - var(--i) * .14), 1);position:relative;display:grid;place-items:center;aspect-ratio:16/10;border-radius:30px 38px 26px 44px / 40px 28px 42px 30px;color:var(--ink);text-decoration:none;translate:0 calc((1 - var(--lt)) * 40px);opacity:var(--lt);transition:transform .35s cubic-bezier(.2,1.4,.35,1)}
+a.mk:hover{transform:translateY(-6px) scale(1.02);color:var(--ink)}
+.mk img{width:64%;height:44%;object-fit:contain;display:block}
+.mk .go{position:absolute;right:16px;top:14px;width:20px;height:20px;opacity:.55;transition:opacity .2s,transform .3s}
+a.mk:hover .go{opacity:1;transform:translate(2px,-2px)}
+.mk.cta{background:var(--ink);color:var(--cream);padding:22px;text-align:center;align-content:center;gap:8px}
+.mk.cta:hover{color:var(--cream)}
+.mk.cta .hand{font-size:clamp(24px,2.1vw,32px);line-height:1.05;color:var(--yellow)}
+.mk.cta .go{position:static;opacity:1;width:26px;height:26px}
 .sq{display:block;width:100%;height:24px;overflow:visible}
 
 /* ===== cta parede de cobogó ===== */
@@ -391,8 +398,7 @@ a{color:#212C29}a:hover{color:#305A9A}
 }
 /* ===== entradas: marcas, contato, rodapé ===== */
 .logos{--e:0}
-.logos > .wrap{translate:0 calc((1 - clamp(0, var(--e) * 1.4, 1)) * 50px);opacity:clamp(0, calc(var(--e) * 2.2), 1)}
-.logos .lrow{opacity:clamp(0, calc(var(--e) * 2.2 - .5), 1)}
+.logos .sq,.logos .logosH{translate:0 calc((1 - clamp(0, var(--e) * 1.4, 1)) * 50px);opacity:clamp(0, calc(var(--e) * 2.2), 1)}
 .ctaCard{--ce:clamp(0, calc((.9 - var(--q)) / .6), 1);translate:0 calc((1 - var(--ce)) * 80px);scale:calc(.9 + var(--ce) * .1);opacity:clamp(0, calc(var(--ce) * 1.8), 1)}
 .ctaEye{rotate:calc((1 - var(--ce)) * -40deg);scale:calc(.5 + var(--ce) * .5)}
 .ctaMega{rotate:calc((1 - var(--ce)) * 28deg);translate:calc((1 - var(--ce)) * -50px) 0}
@@ -479,7 +485,11 @@ a{color:#212C29}a:hover{color:#305A9A}
 .badge{width:118px}
 .body{font-size:17px}
 .pets img{height:62px;width:auto}
-.lrow{gap:48px;padding-right:48px}
+.mkgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mk.cta{grid-column:1/-1;aspect-ratio:auto;min-height:104px}
+.mk:nth-child(7){grid-column:1/-1;aspect-ratio:16/6}
+.mk.cta .hand{font-size:22px}
+.mk.cta{padding:18px 16px}
 .wall{grid-template-columns:repeat(6,minmax(0,1fr))}
 .wall .wt:nth-child(n+55){display:none}
 .ctaCard{width:90%;padding:60px 22px 36px}
@@ -545,13 +555,13 @@ a{color:#212C29}a:hover{color:#305A9A}
 <div class="{{wmCls}}">
 <button type="button" class="wmBtn" onClick="{{nextAccent}}" onMouseEnter="{{wmIn}}" onMouseLeave="{{wmOut}}" aria-label="Sotaque — clique para mudar o sotaque da marca">
 <svg class="wm" viewBox="-10 -10 1258 320" aria-hidden="true">
-<g class="mv mS"><g class="lt"><g class="in"><path class="pS" d="M 63.38 57.10 C 65.70 65.99 69.07 73.93 73.49 80.93 H 73.50 C 79.35 94.00 113.50 119.12 130.45 115.68 C 133.72 115.01 136.29 113.27 136.29 113.27 C 158.13 96.66 180.69 77.47 196.01 54.52 C 196.37 53.97 196.79 53.40 197.19 52.82 C 197.95 51.76 198.71 50.71 199.15 49.83 C 205.46 37.23 193.75 25.37 189.09 25.37 L 20.32 25.05 C 8.62 25.03 0.73 35.13 0.65 45.79 C 0.63 48.00 0.62 50.14 0.62 52.25 C 0.61 55.43 0.60 58.53 0.54 61.66 C 0.43 67.38 0.36 72.54 0.50 78.21 C 0.60 82.67 2.58 90.11 2.58 90.11 C 3.57 93.99 4.38 96.60 6.05 100.22 C 16.15 122.06 25.59 130.93 45.69 142.38 L 51.55 145.73 C 57.13 148.91 62.44 150.28 66.92 151.45 C 73.01 153.02 77.58 154.21 79.22 158.95 C 80.85 163.65 77.73 165.92 74.41 165.64 C 69.87 165.25 65.67 164.50 61.60 163.33 L 54.21 161.21 C 47.03 159.15 40.29 155.63 33.89 151.95 C 26.08 147.46 19.39 142.23 12.72 136.35 L 5.70 130.16 C 4.61 129.20 2.72 128.97 1.88 129.51 C 1.21 129.94 0.00 131.53 0.00 132.49 V 138.78 L 0.03 245.98 C 0.03 254.69 12.41 266.19 20.22 266.17 L 157.23 265.94 C 163.31 265.93 169.02 263.69 174.21 260.65 C 137.16 224.69 134.54 174.44 147.45 141.04 C 144.31 139.67 141.30 138.40 138.56 137.25 C 138.56 137.25 117.85 129.69 115.04 128.83 C 93.78 122.27 70.21 104.66 61.07 84.50 C 57.57 77.17 54.79 69.53 52.69 61.56 C 52.09 55.12 59.16 50.74 63.38 57.10Z" fill-rule="evenodd"></path></g></g></g>
-<g class="mv mO"><g class="lt"><g class="in"><path class="pO" d="M 343.31 244.18 C 323.44 271.31 291.35 288.92 255.14 288.92 C 194.81 288.92 145.90 240.01 145.90 179.68 C 145.90 119.35 194.81 70.44 255.14 70.44 C 310.05 70.44 355.49 110.95 363.22 163.71 C 343.97 191.73 336.85 212.89 343.31 244.18Z M 319.21 246.59 C 321.39 249.17 321.05 253.03 318.46 255.20 C 315.87 257.38 312.01 257.04 309.84 254.45 L 190.91 112.71 C 188.73 110.12 189.07 106.26 191.66 104.09 C 194.25 101.92 198.11 102.25 200.28 104.84 L 319.21 246.59Z" fill-rule="evenodd"></path></g></g></g>
-<g class="mv mT"><g class="lt"><g class="in"><path class="pT" d="M 561.19 27.51 H 743.11 V 76.39 L 549.39 77.32 H 519.68 C 519.43 77.32 518.24 78.54 517.83 78.98 C 509.64 87.61 502.41 96.92 494.36 106.34 L 444.89 164.18 L 427.10 186.53 C 423.85 190.62 412.73 205.17 419.53 208.50 C 424.29 210.85 431.71 201.85 435.48 197.52 L 474.86 152.25 C 475.69 151.30 476.29 150.37 477.36 150.45 C 478.00 150.49 478.95 150.76 479.75 151.45 L 524.76 189.95 C 518.37 198.36 513.48 204.18 507.60 211.24 C 490.49 231.82 472.45 250.87 452.61 268.77 C 436.23 283.56 415.10 290.47 393.45 286.81 C 385.12 285.40 378.52 282.23 371.63 277.82 C 357.95 269.08 348.39 255.94 346.01 239.50 C 344.54 229.38 343.59 222.39 344.90 214.50 C 348.72 191.48 357.00 176.82 372.11 157.87 L 400.75 121.94 L 416.88 103.05 L 439.06 77.36 H 386.85 C 386.85 59.84 386.85 43.65 386.85 26.61 H 486.07 L 508.32 3.15 L 562.49 3.15 C 560.76 3.15 583.88 3.87 580.23 5.83 L 561.19 27.51Z" fill-rule="evenodd"></path></g></g></g>
-<g class="mv mA"><g class="lt"><g class="in"><path class="pA" d="M 567.32 287.24 C 537.38 282.60 510.38 255.27 516.42 224.48 C 519.11 210.73 531.26 200.43 545.52 197.37 C 570.48 192.03 592.41 195.80 613.04 190.25 C 626.53 186.62 637.69 178.45 644.03 166.41 C 651.64 151.96 661.35 122.37 653.20 107.38 C 651.57 104.38 647.95 102.35 644.82 102.18 C 634.85 101.64 631.71 116.10 629.32 123.45 C 627.23 134.31 625.94 144.92 625.40 156.04 L 623.99 185.36 L 526.97 185.85 C 526.31 159.63 526.93 129.31 546.39 108.76 C 566.01 88.71 598.44 83.00 625.82 87.74 C 647.27 91.45 663.86 104.96 671.81 123.91 C 677.18 136.73 679.74 149.53 681.73 163.39 C 684.77 189.43 686.19 214.89 687.19 241.05 C 687.66 253.41 687.98 265.32 687.45 278.04 L 630.66 278.85 C 650.57 237.44 660.88 194.38 662.84 149.42 C 660.78 149.96 661.53 151.75 661.32 153.63 C 659.34 171.31 656.09 188.27 652.09 205.62 C 648.24 222.30 642.74 237.58 634.88 252.95 C 622.44 277.30 595.91 291.68 567.31 287.25 L 567.32 287.24Z M 610.15 224.00 C 622.02 227.63 635.68 214.81 640.53 205.07 C 648.33 189.38 653.38 167.71 656.54 150.15 C 654.16 155.54 653.47 161.24 650.71 166.68 C 646.12 175.69 640.03 184.72 631.19 190.33 L 606.67 205.89 C 603.25 208.05 601.85 212.44 602.47 216.02 C 603.03 219.30 605.80 222.67 610.14 224.00 H 610.15Z" fill-rule="evenodd"></path></g></g></g>
-<g class="mv mQ"><g class="lt"><g class="in"><path class="pQ" d="M 1030.30 171.38 C 1030.30 188.36 1024.44 203.96 1014.61 216.28 C 1015.78 216.33 1016.99 216.44 1018.18 216.69 C 1027.36 218.56 1034.04 225.51 1037.15 234.34 C 1039.49 240.97 1042.43 247.12 1048.01 251.46 C 1051.13 253.88 1054.40 254.66 1058.20 255.58 C 1059.94 255.99 1061.79 256.43 1063.77 257.07 L 1044.33 288.74 C 1034.44 291.06 1024.72 283.15 1021.22 274.82 L 1013.72 257.03 C 1011.14 250.91 1005.15 249.65 999.22 251.93 C 987.01 256.64 973.62 254.54 964.65 244.88 C 964.16 244.35 963.71 243.83 963.28 243.30 C 961.49 243.44 960.03 243.48 958.20 243.48 H 748.46 C 724.00 243.48 702.39 231.30 689.36 212.68 C 688.04 185.81 686.30 170.75 681.77 143.93 C 692.57 117.73 718.36 99.28 748.46 99.28 H 958.20 C 998.02 99.28 1030.30 131.56 1030.30 171.38Z M 851.15 198.91 C 866.59 198.91 879.11 186.39 879.11 170.94 C 879.11 155.50 866.59 142.98 851.15 142.98 C 835.71 142.98 823.18 155.50 823.18 170.94 C 823.18 186.39 835.71 198.91 851.15 198.91Z" fill-rule="evenodd"></path></g></g></g>
-<g class="mv mU"><g class="lt"><g class="in"><path class="pU" d="M 1025.09 215.51 L 1025.02 206.77 C 1036.85 182.74 1036.85 159.58 1024.60 135.26 L 1024.18 23.71 L 1025.23 -0.02 L 1074.95 -0.13 C 1075.35 -0.13 1075.76 -0.19 1076.15 -0.24 C 1077.05 -0.36 1077.91 -0.48 1078.64 0.03 C 1080.75 1.46 1080.14 18.78 1079.75 29.53 C 1079.64 32.74 1079.54 35.36 1079.55 36.81 L 1080.13 165.96 L 1079.97 216.76 C 1079.96 221.53 1079.82 226.24 1079.70 230.93 C 1079.43 240.78 1079.16 250.53 1079.97 260.49 C 1080.35 265.15 1083.19 270.52 1087.33 268.99 C 1090.82 267.70 1092.27 255.44 1092.27 252.46 L 1092.18 136.43 L 1091.92 99.21 L 1091.01 39.74 L 1090.68 0.03 C 1092.71 0.08 1094.67 0.04 1096.63 -0.01 C 1100.34 -0.09 1104.04 -0.18 1108.10 0.42 L 1108.56 122.64 L 1108.26 223.66 C 1108.25 226.65 1108.31 229.76 1108.37 232.96 C 1108.74 252.84 1109.17 275.74 1093.96 289.90 C 1081.00 301.98 1056.74 302.80 1042.18 292.61 C 1043.96 292.52 1046.47 291.98 1046.47 291.98 C 1046.62 292.06 1068.21 256.94 1069.19 254.84 C 1068.25 254.62 1067.26 254.40 1066.26 254.18 L 1066.26 254.18 C 1061.25 253.07 1055.79 251.85 1052.15 250.03 C 1047.31 246.93 1042.76 237.28 1040.19 231.86 C 1039.51 230.41 1038.97 229.26 1038.60 228.62 C 1034.92 222.03 1031.90 219.24 1025.09 215.51Z" fill-rule="evenodd"></path></g></g></g>
-<g class="mv mE"><g class="lt"><g class="in"><path class="pE" d="M 1171.10 190.03 C 1170.86 189.65 1170.38 188.16 1171.73 187.76 L 1171.74 187.77 L 1199.23 179.72 C 1213.73 175.47 1238.40 165.01 1238.10 146.72 C 1237.99 139.60 1234.10 132.29 1228.35 128.30 C 1218.86 121.70 1199.99 125.93 1187.30 128.78 C 1185.95 129.08 1184.69 129.37 1183.50 129.62 C 1182.26 129.90 1181.39 128.76 1181.27 127.98 C 1180.83 125.11 1191.72 121.81 1202.58 118.52 C 1210.78 116.04 1218.96 113.56 1222.25 111.27 C 1227.01 107.96 1229.81 102.84 1229.62 97.41 C 1229.15 84.25 1213.61 79.81 1201.74 80.07 C 1182.35 80.48 1163.53 84.44 1146.23 93.10 C 1136.96 97.75 1126.40 118.52 1122.31 128.25 C 1118.48 137.39 1115.01 146.62 1111.96 155.96 C 1111.96 167.46 1112.00 179.81 1112.05 191.76 C 1112.14 219.44 1112.24 244.91 1111.75 252.29 C 1120.17 259.52 1131.65 263.34 1143.34 262.89 C 1167.81 261.94 1191.23 253.31 1210.43 238.44 C 1216.58 233.68 1221.14 227.78 1224.26 221.06 C 1227.35 214.45 1227.11 207.95 1223.73 201.42 C 1216.08 186.60 1187.92 188.17 1173.89 190.86 C 1172.62 191.10 1171.54 190.75 1171.10 190.03Z" fill-rule="evenodd"></path></g></g></g>
+<g class="mv mS"><g class="mk"><g class="in"><path class="pS" d="M 63.38 57.10 C 65.70 65.99 69.07 73.93 73.49 80.93 H 73.50 C 79.35 94.00 113.50 119.12 130.45 115.68 C 133.72 115.01 136.29 113.27 136.29 113.27 C 158.13 96.66 180.69 77.47 196.01 54.52 C 196.37 53.97 196.79 53.40 197.19 52.82 C 197.95 51.76 198.71 50.71 199.15 49.83 C 205.46 37.23 193.75 25.37 189.09 25.37 L 20.32 25.05 C 8.62 25.03 0.73 35.13 0.65 45.79 C 0.63 48.00 0.62 50.14 0.62 52.25 C 0.61 55.43 0.60 58.53 0.54 61.66 C 0.43 67.38 0.36 72.54 0.50 78.21 C 0.60 82.67 2.58 90.11 2.58 90.11 C 3.57 93.99 4.38 96.60 6.05 100.22 C 16.15 122.06 25.59 130.93 45.69 142.38 L 51.55 145.73 C 57.13 148.91 62.44 150.28 66.92 151.45 C 73.01 153.02 77.58 154.21 79.22 158.95 C 80.85 163.65 77.73 165.92 74.41 165.64 C 69.87 165.25 65.67 164.50 61.60 163.33 L 54.21 161.21 C 47.03 159.15 40.29 155.63 33.89 151.95 C 26.08 147.46 19.39 142.23 12.72 136.35 L 5.70 130.16 C 4.61 129.20 2.72 128.97 1.88 129.51 C 1.21 129.94 0.00 131.53 0.00 132.49 V 138.78 L 0.03 245.98 C 0.03 254.69 12.41 266.19 20.22 266.17 L 157.23 265.94 C 163.31 265.93 169.02 263.69 174.21 260.65 C 137.16 224.69 134.54 174.44 147.45 141.04 C 144.31 139.67 141.30 138.40 138.56 137.25 C 138.56 137.25 117.85 129.69 115.04 128.83 C 93.78 122.27 70.21 104.66 61.07 84.50 C 57.57 77.17 54.79 69.53 52.69 61.56 C 52.09 55.12 59.16 50.74 63.38 57.10Z" fill-rule="evenodd"></path></g></g></g>
+<g class="mv mO"><g class="mk"><g class="in"><path class="pO" d="M 343.31 244.18 C 323.44 271.31 291.35 288.92 255.14 288.92 C 194.81 288.92 145.90 240.01 145.90 179.68 C 145.90 119.35 194.81 70.44 255.14 70.44 C 310.05 70.44 355.49 110.95 363.22 163.71 C 343.97 191.73 336.85 212.89 343.31 244.18Z M 319.21 246.59 C 321.39 249.17 321.05 253.03 318.46 255.20 C 315.87 257.38 312.01 257.04 309.84 254.45 L 190.91 112.71 C 188.73 110.12 189.07 106.26 191.66 104.09 C 194.25 101.92 198.11 102.25 200.28 104.84 L 319.21 246.59Z" fill-rule="evenodd"></path></g></g></g>
+<g class="mv mT"><g class="mk"><g class="in"><path class="pT" d="M 561.19 27.51 H 743.11 V 76.39 L 549.39 77.32 H 519.68 C 519.43 77.32 518.24 78.54 517.83 78.98 C 509.64 87.61 502.41 96.92 494.36 106.34 L 444.89 164.18 L 427.10 186.53 C 423.85 190.62 412.73 205.17 419.53 208.50 C 424.29 210.85 431.71 201.85 435.48 197.52 L 474.86 152.25 C 475.69 151.30 476.29 150.37 477.36 150.45 C 478.00 150.49 478.95 150.76 479.75 151.45 L 524.76 189.95 C 518.37 198.36 513.48 204.18 507.60 211.24 C 490.49 231.82 472.45 250.87 452.61 268.77 C 436.23 283.56 415.10 290.47 393.45 286.81 C 385.12 285.40 378.52 282.23 371.63 277.82 C 357.95 269.08 348.39 255.94 346.01 239.50 C 344.54 229.38 343.59 222.39 344.90 214.50 C 348.72 191.48 357.00 176.82 372.11 157.87 L 400.75 121.94 L 416.88 103.05 L 439.06 77.36 H 386.85 C 386.85 59.84 386.85 43.65 386.85 26.61 H 486.07 L 508.32 3.15 L 562.49 3.15 C 560.76 3.15 583.88 3.87 580.23 5.83 L 561.19 27.51Z" fill-rule="evenodd"></path></g></g></g>
+<g class="mv mA"><g class="mk"><g class="in"><path class="pA" d="M 567.32 287.24 C 537.38 282.60 510.38 255.27 516.42 224.48 C 519.11 210.73 531.26 200.43 545.52 197.37 C 570.48 192.03 592.41 195.80 613.04 190.25 C 626.53 186.62 637.69 178.45 644.03 166.41 C 651.64 151.96 661.35 122.37 653.20 107.38 C 651.57 104.38 647.95 102.35 644.82 102.18 C 634.85 101.64 631.71 116.10 629.32 123.45 C 627.23 134.31 625.94 144.92 625.40 156.04 L 623.99 185.36 L 526.97 185.85 C 526.31 159.63 526.93 129.31 546.39 108.76 C 566.01 88.71 598.44 83.00 625.82 87.74 C 647.27 91.45 663.86 104.96 671.81 123.91 C 677.18 136.73 679.74 149.53 681.73 163.39 C 684.77 189.43 686.19 214.89 687.19 241.05 C 687.66 253.41 687.98 265.32 687.45 278.04 L 630.66 278.85 C 650.57 237.44 660.88 194.38 662.84 149.42 C 660.78 149.96 661.53 151.75 661.32 153.63 C 659.34 171.31 656.09 188.27 652.09 205.62 C 648.24 222.30 642.74 237.58 634.88 252.95 C 622.44 277.30 595.91 291.68 567.31 287.25 L 567.32 287.24Z M 610.15 224.00 C 622.02 227.63 635.68 214.81 640.53 205.07 C 648.33 189.38 653.38 167.71 656.54 150.15 C 654.16 155.54 653.47 161.24 650.71 166.68 C 646.12 175.69 640.03 184.72 631.19 190.33 L 606.67 205.89 C 603.25 208.05 601.85 212.44 602.47 216.02 C 603.03 219.30 605.80 222.67 610.14 224.00 H 610.15Z" fill-rule="evenodd"></path></g></g></g>
+<g class="mv mQ"><g class="mk"><g class="in"><path class="pQ" d="M 1030.30 171.38 C 1030.30 188.36 1024.44 203.96 1014.61 216.28 C 1015.78 216.33 1016.99 216.44 1018.18 216.69 C 1027.36 218.56 1034.04 225.51 1037.15 234.34 C 1039.49 240.97 1042.43 247.12 1048.01 251.46 C 1051.13 253.88 1054.40 254.66 1058.20 255.58 C 1059.94 255.99 1061.79 256.43 1063.77 257.07 L 1044.33 288.74 C 1034.44 291.06 1024.72 283.15 1021.22 274.82 L 1013.72 257.03 C 1011.14 250.91 1005.15 249.65 999.22 251.93 C 987.01 256.64 973.62 254.54 964.65 244.88 C 964.16 244.35 963.71 243.83 963.28 243.30 C 961.49 243.44 960.03 243.48 958.20 243.48 H 748.46 C 724.00 243.48 702.39 231.30 689.36 212.68 C 688.04 185.81 686.30 170.75 681.77 143.93 C 692.57 117.73 718.36 99.28 748.46 99.28 H 958.20 C 998.02 99.28 1030.30 131.56 1030.30 171.38Z M 851.15 198.91 C 866.59 198.91 879.11 186.39 879.11 170.94 C 879.11 155.50 866.59 142.98 851.15 142.98 C 835.71 142.98 823.18 155.50 823.18 170.94 C 823.18 186.39 835.71 198.91 851.15 198.91Z" fill-rule="evenodd"></path></g></g></g>
+<g class="mv mU"><g class="mk"><g class="in"><path class="pU" d="M 1025.09 215.51 L 1025.02 206.77 C 1036.85 182.74 1036.85 159.58 1024.60 135.26 L 1024.18 23.71 L 1025.23 -0.02 L 1074.95 -0.13 C 1075.35 -0.13 1075.76 -0.19 1076.15 -0.24 C 1077.05 -0.36 1077.91 -0.48 1078.64 0.03 C 1080.75 1.46 1080.14 18.78 1079.75 29.53 C 1079.64 32.74 1079.54 35.36 1079.55 36.81 L 1080.13 165.96 L 1079.97 216.76 C 1079.96 221.53 1079.82 226.24 1079.70 230.93 C 1079.43 240.78 1079.16 250.53 1079.97 260.49 C 1080.35 265.15 1083.19 270.52 1087.33 268.99 C 1090.82 267.70 1092.27 255.44 1092.27 252.46 L 1092.18 136.43 L 1091.92 99.21 L 1091.01 39.74 L 1090.68 0.03 C 1092.71 0.08 1094.67 0.04 1096.63 -0.01 C 1100.34 -0.09 1104.04 -0.18 1108.10 0.42 L 1108.56 122.64 L 1108.26 223.66 C 1108.25 226.65 1108.31 229.76 1108.37 232.96 C 1108.74 252.84 1109.17 275.74 1093.96 289.90 C 1081.00 301.98 1056.74 302.80 1042.18 292.61 C 1043.96 292.52 1046.47 291.98 1046.47 291.98 C 1046.62 292.06 1068.21 256.94 1069.19 254.84 C 1068.25 254.62 1067.26 254.40 1066.26 254.18 L 1066.26 254.18 C 1061.25 253.07 1055.79 251.85 1052.15 250.03 C 1047.31 246.93 1042.76 237.28 1040.19 231.86 C 1039.51 230.41 1038.97 229.26 1038.60 228.62 C 1034.92 222.03 1031.90 219.24 1025.09 215.51Z" fill-rule="evenodd"></path></g></g></g>
+<g class="mv mE"><g class="mk"><g class="in"><path class="pE" d="M 1171.10 190.03 C 1170.86 189.65 1170.38 188.16 1171.73 187.76 L 1171.74 187.77 L 1199.23 179.72 C 1213.73 175.47 1238.40 165.01 1238.10 146.72 C 1237.99 139.60 1234.10 132.29 1228.35 128.30 C 1218.86 121.70 1199.99 125.93 1187.30 128.78 C 1185.95 129.08 1184.69 129.37 1183.50 129.62 C 1182.26 129.90 1181.39 128.76 1181.27 127.98 C 1180.83 125.11 1191.72 121.81 1202.58 118.52 C 1210.78 116.04 1218.96 113.56 1222.25 111.27 C 1227.01 107.96 1229.81 102.84 1229.62 97.41 C 1229.15 84.25 1213.61 79.81 1201.74 80.07 C 1182.35 80.48 1163.53 84.44 1146.23 93.10 C 1136.96 97.75 1126.40 118.52 1122.31 128.25 C 1118.48 137.39 1115.01 146.62 1111.96 155.96 C 1111.96 167.46 1112.00 179.81 1112.05 191.76 C 1112.14 219.44 1112.24 244.91 1111.75 252.29 C 1120.17 259.52 1131.65 263.34 1143.34 262.89 C 1167.81 261.94 1191.23 253.31 1210.43 238.44 C 1216.58 233.68 1221.14 227.78 1224.26 221.06 C 1227.35 214.45 1227.11 207.95 1223.73 201.42 C 1216.08 186.60 1187.92 188.17 1173.89 190.86 C 1172.62 191.10 1171.54 190.75 1171.10 190.03Z" fill-rule="evenodd"></path></g></g></g>
 </svg>
 </button>
 </div>
@@ -740,40 +750,20 @@ a{color:#212C29}a:hover{color:#305A9A}
 
 </div>
 
-<section class="logos" data-sc="in" data-theme="light" data-pbg="#F5ECDC" aria-labelledby="logos-t" onMouseEnter="{{logosIn}}" onMouseLeave="{{logosOut}}">
+<section class="logos" data-sc="in" data-theme="light" data-pbg="#F5ECDC" aria-labelledby="logos-t">
 <div class="wrap">
 <svg class="sq" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true" style="margin-bottom: 56px"><path d="M2 12 C 60 2, 120 22, 180 12 S 300 2, 360 12 S 480 22, 540 12 S 660 2, 720 12 S 840 22, 900 12 S 1020 2, 1080 12 S 1170 20, 1198 12" fill="none" stroke="#212C29" stroke-width="2.5" stroke-linecap="round"></path></svg>
 <h2 id="logos-t" class="disp logosH">Marcas que <span style="color: #F84A48">confiam</span><br>no nosso sotaque</h2>
+<div class="mkgrid">
+<a class="mk" href="/preview/cases#instituto-colinas" style="background: #76AFF3; --i: 0"><img src="/assets/logo-colinas.svg" alt="Instituto Colinas"><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+<a class="mk" href="/preview/cases#casal-corretor" style="background: #E5CB5A; --i: 1"><img src="/assets/logo-casal.svg" alt="Casal Corretor"><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+<a class="mk" href="/preview/cases#aika" style="background: #F84A48; --i: 2"><img src="/assets/logo-aika.svg" alt="Aiká Body &amp; Soul"><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+<div class="mk" style="background: #F2673C; --i: 3"><img src="/assets/logo-musa.svg" alt="Musa"></div>
+<div class="mk" style="background: #FFFBF2; --i: 4"><img src="/assets/logo-scaffold.svg" alt="Scaffold Play"></div>
+<div class="mk" style="background: #B1AED9; --i: 5"><img src="/assets/logo-alt.svg" alt="Alt."></div>
+<div class="mk" style="background: #FFFBF2; --i: 6"><img src="/assets/logo-uniqmed.svg" alt="Uniqmed"></div>
+<a class="mk cta" href="#contato" style="--i: 7"><span class="hand">a próxima marca pode ser a sua</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
 </div>
-<div class="lrow" ref="{{refL}}">
-<img class="lg" src="/assets/logo-colinas.svg" alt="Instituto Colinas" style="height: 66px">
-<img class="lg" src="/assets/logo-casal.svg" alt="Casal Corretor" style="height: 72px">
-<img class="lg" src="/assets/logo-musa.svg" alt="Musa" style="height: 38px">
-<img class="lg" src="/assets/logo-aika.svg" alt="Aiká Body & Soul" style="height: 44px">
-<img class="lg" src="/assets/logo-scaffold.svg" alt="Scaffold Play" style="height: 38px">
-<img class="lg" src="/assets/logo-alt.svg" alt="Alt." style="height: 38px">
-<img class="lg" src="/assets/logo-uniqmed.svg" alt="Uniqmed" style="height: 44px">
-<img class="lg" src="/assets/logo-colinas.svg" alt="" aria-hidden="true" style="height: 66px">
-<img class="lg" src="/assets/logo-casal.svg" alt="" aria-hidden="true" style="height: 72px">
-<img class="lg" src="/assets/logo-musa.svg" alt="" aria-hidden="true" style="height: 38px">
-<img class="lg" src="/assets/logo-aika.svg" alt="" aria-hidden="true" style="height: 44px">
-<img class="lg" src="/assets/logo-scaffold.svg" alt="" aria-hidden="true" style="height: 38px">
-<img class="lg" src="/assets/logo-alt.svg" alt="" aria-hidden="true" style="height: 38px">
-<img class="lg" src="/assets/logo-uniqmed.svg" alt="" aria-hidden="true" style="height: 44px">
-<img class="lg" src="/assets/logo-colinas.svg" alt="" aria-hidden="true" style="height: 66px">
-<img class="lg" src="/assets/logo-casal.svg" alt="" aria-hidden="true" style="height: 72px">
-<img class="lg" src="/assets/logo-musa.svg" alt="" aria-hidden="true" style="height: 38px">
-<img class="lg" src="/assets/logo-aika.svg" alt="" aria-hidden="true" style="height: 44px">
-<img class="lg" src="/assets/logo-scaffold.svg" alt="" aria-hidden="true" style="height: 38px">
-<img class="lg" src="/assets/logo-alt.svg" alt="" aria-hidden="true" style="height: 38px">
-<img class="lg" src="/assets/logo-uniqmed.svg" alt="" aria-hidden="true" style="height: 44px">
-<img class="lg" src="/assets/logo-colinas.svg" alt="" aria-hidden="true" style="height: 66px">
-<img class="lg" src="/assets/logo-casal.svg" alt="" aria-hidden="true" style="height: 72px">
-<img class="lg" src="/assets/logo-musa.svg" alt="" aria-hidden="true" style="height: 38px">
-<img class="lg" src="/assets/logo-aika.svg" alt="" aria-hidden="true" style="height: 44px">
-<img class="lg" src="/assets/logo-scaffold.svg" alt="" aria-hidden="true" style="height: 38px">
-<img class="lg" src="/assets/logo-alt.svg" alt="" aria-hidden="true" style="height: 38px">
-<img class="lg" src="/assets/logo-uniqmed.svg" alt="" aria-hidden="true" style="height: 44px">
 </div>
 </section>
 
@@ -1384,7 +1374,7 @@ class Component extends DCLogic {
       wall: wall,
       k1: this._k1,
       k2: this._k2,
-      refA: this.refFor('a'), refB: this.refFor('b'), refL: this.refFor('l'),
+      refA: this.refFor('a'), refB: this.refFor('b'), 
       bandsIn: () => { if (this.mqTarget) this.mqTarget.bands = 0; },
       bandsOut: () => { if (this.mqTarget) this.mqTarget.bands = 1; },
       logosIn: () => { if (this.mqTarget) this.mqTarget.logos = 0; },
