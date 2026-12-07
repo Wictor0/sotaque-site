@@ -1047,7 +1047,7 @@ class Component extends DCLogic {
       const L = t.getTotalLength();
       return { t: t, L: L };
     }).sort((a, b) => b.L - a.L).map((c, i) => {
-      const n = i === 0 ? 480 : 160, pts = [];
+      const n = i === 0 ? 128 : 56, pts = [];
       for (let j = 0; j < n; j++) { const q = c.t.getPointAtLength((c.L * j) / n); pts.push([q.x, q.y]); }
       svg.removeChild(c.t);
       let x = 0, y = 0; pts.forEach((q) => { x += q[0]; y += q[1]; });
@@ -1104,17 +1104,17 @@ class Component extends DCLogic {
           if (j === n - 1) si = combo[k];
           else { while (si === prev) si = 1 + Math.floor(Math.random() * 7); }
           if (si === prev) continue;
-          seq.push({ si: si, dur: Math.round(85 + j * j * 7) });
+          seq.push({ si: si, dur: Math.round(60 + j * j * 4) });
           prev = si;
         }
         if (!seq.length) return;
         if (this._tw[k]) { this._rq[k] = seq; }
-        else { const f = seq.shift(); this._rq[k] = seq; this.morphTo(k, f.si, f.dur, i * 45); }
+        else { const f = seq.shift(); this._rq[k] = seq; this.morphTo(k, f.si, f.dur, i * 30); }
       });
     } else {
       this._combo = null;
       if (this._hover) return;
-      keys.forEach((k, i) => this.queueTo(k, 0, 680, i * 60));
+      keys.forEach((k, i) => this.queueTo(k, 0, 380, i * 35));
     }
   }
   resetBrand() {
@@ -1144,7 +1144,7 @@ class Component extends DCLogic {
         this._cur[k] = tw.to; delete this._tw[k];
         this.setExact(k, tw.to);
         if (this._rq && this._rq[k] && this._rq[k].length) { const nx = this._rq[k].shift(); this.morphTo(k, nx.si, nx.dur, 0); }
-        else if (this._pend[k] !== undefined) { const s2 = this._pend[k]; delete this._pend[k]; this.morphTo(k, s2, 520, 0); }
+        else if (this._pend[k] !== undefined) { const s2 = this._pend[k]; delete this._pend[k]; this.morphTo(k, s2, 320, 0); }
         return;
       }
       const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
