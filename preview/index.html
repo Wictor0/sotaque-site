@@ -189,11 +189,11 @@ a{color:#212C29}a:hover{color:#305A9A}
 
 /* ===== faixa cobogó (ola) ===== */
 .tiles{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));perspective:900px;margin-top:-1px}
-.tl{position:relative;aspect-ratio:1/1;transform-style:preserve-3d;animation:ola 9s ease-in-out infinite}
+.tl{position:relative;aspect-ratio:1/1;transform-style:preserve-3d;animation:ola 6s ease-in-out infinite}
 .tl img{position:absolute;inset:0;width:100%;height:100%;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.tl img.bk{transform:rotateY(180deg)}
+.tl img.bk{display:none}
 .tl:hover{animation-play-state:paused}
-@keyframes ola{0%,8%{transform:none}16%,50%{transform:rotateY(180deg)}58%,100%{transform:rotateY(360deg)}}
+@keyframes ola{0%,10%,36%,100%{transform:none}23%{transform:translateY(-14px) scale(1.06)}}
 
 /* ===== frase cinética (pinned) ===== */
 .pin{position:relative;height:1950px;--p:0}
