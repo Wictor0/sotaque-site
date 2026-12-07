@@ -408,7 +408,8 @@ a{color:#212C29}a:hover{color:#305A9A}
 .foot .fgrid > *{translate:0 calc((1 - var(--fe)) * 30px)}
 .static .stk{position:relative}
 /* grão risograph nas áreas coloridas */
-.band::after,.ctaCard::after{content:"";position:absolute;inset:0;background:url(/assets/grain.jpg) 0 0/380px;mix-blend-mode:multiply;opacity:.3;pointer-events:none;border-radius:inherit}
+.band::after{content:"";position:absolute;inset:0;background:url(/assets/grain.jpg) 0 0/380px;mix-blend-mode:multiply;opacity:.3;pointer-events:none;border-radius:inherit}
+.ctaCard::before{content:"";position:absolute;inset:0;z-index:-1;background:url(/assets/grain.jpg) 0 0/380px;mix-blend-mode:multiply;opacity:.3;pointer-events:none;border-radius:inherit}
 .stackWrap{position:relative}
 
 /* ===== canvas (sem rolagem) ===== */
