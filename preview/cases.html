@@ -476,7 +476,6 @@ a{color:#212C29}a:hover{color:#305A9A}
 /* polaroids flutuando no hero */
 .pols{position:absolute;right:2%;top:130px;width:min(600px,42vw);height:640px;z-index:2;transform:translateY(calc(var(--q,0) * 70px))}
 .pol{position:absolute;display:block;width:min(290px,21vw);background:var(--cream);padding:10px 10px 0;border-radius:6px 8px 5px 7px;box-shadow:0 26px 50px rgba(0,0,0,.35);text-decoration:none;color:var(--ink);transform:translate(calc(var(--mx,0) * var(--z) * 1px),calc(var(--my,0) * var(--z) * 1px)) rotate(var(--r));transition:transform .5s cubic-bezier(.2,1.4,.35,1),box-shadow .3s;opacity:0;animation:polIn .9s cubic-bezier(.2,1.3,.35,1) forwards;animation-delay:var(--dl)}
-.pol:hover{transform:translate(calc(var(--mx,0) * var(--z) * 1px),calc(var(--my,0) * var(--z) * 1px - 14px)) rotate(0deg) scale(1.06);z-index:9;box-shadow:0 36px 70px rgba(0,0,0,.45);color:var(--ink)}
 .pol img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:3px}
 .pol span{display:block;font:400 22px/1 'Gochi Hand',cursive;padding:10px 4px 12px}
 .pol .tp{position:absolute;left:50%;top:-14px;width:90px;height:28px;margin-left:-45px;background:rgba(229,203,90,.85);transform:rotate(-4deg);border-radius:2px}
@@ -532,12 +531,11 @@ a{color:#212C29}a:hover{color:#305A9A}
 .pimgs .phc img{position:static;width:46%;height:auto;opacity:1;transform:rotate(-8deg)}
 
 /* faixa final */
-.cnext{position:relative;background:var(--yellow);padding:110px 0;overflow:hidden;text-align:center}
-.cnext h2{font-size:clamp(44px,6.6vw,110px);line-height:.9;margin:0 0 30px}
-.cnext .hand{font-size:28px;margin:0 0 34px}
-.cnStk{position:absolute;width:150px;filter:drop-shadow(0 6px 0 rgba(0,0,0,.12));transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
-.cnStk.a{left:7%;top:18%;transform:rotate(-12deg)}.cnStk.b{right:8%;bottom:14%;transform:rotate(10deg);width:130px}
-.cnext:hover .cnStk.a{transform:rotate(-24deg) scale(1.1)}.cnext:hover .cnStk.b{transform:rotate(22deg) scale(1.1)}
+.cnext{position:relative;padding:34px 0 40px;border-top:1px solid rgba(33,44,41,.14)}
+.cnext .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.cnext p{margin:0;font:600 17px/1.3 Archivo,sans-serif;color:var(--ink)}
+.cnext a{display:inline-flex;align-items:center;gap:8px;font:700 15px Archivo,sans-serif;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:2px;transition:gap .25s}
+.cnext a:hover{gap:14px;color:var(--ink)}
 
 /* folha de detalhe do case */
 .sheet{position:fixed;inset:0;z-index:96;pointer-events:none;visibility:hidden;transition:visibility 0s .6s}
@@ -620,9 +618,7 @@ a{color:#212C29}a:hover{color:#305A9A}
 .rarr{grid-row:2;grid-column:2;width:46px;height:46px}
 .row.ph .rname{-webkit-text-stroke:1.2px var(--ink)}
 .peek{display:none}
-.cnext{padding:80px 0}
-.cnStk{width:84px}.cnStk.b{width:76px}
-.cnext .hand{font-size:22px}
+.cnext{padding:26px 0 32px}
 .sbody{top:10px;border-radius:24px 24px 0 0}
 .stop{padding:30px 0 120px;border-radius:24px 24px 0 0}
 .sClose{right:14px;top:14px;width:50px;height:50px}
@@ -709,14 +705,11 @@ a{color:#212C29}a:hover{color:#305A9A}
 </div>
 </section>
 
-<section class="cnext" data-theme="light" aria-labelledby="cn-t">
-<img class="cnStk a" src="/assets/pet_siamese.webp" alt="" aria-hidden="true">
-<img class="cnStk b" src="/assets/pet_blackcat.webp" alt="" aria-hidden="true">
+<section class="cnext" data-theme="light" aria-label="Contato">
 <div class="wrap">
-<h2 id="cn-t" class="disp">O próximo case<br>pode ser o seu.</h2>
-<p class="hand">Bora achar o sotaque da sua marca?</p>
-<a class="btn" href="https://wa.me/55XXXXXXXXXXX" style="min-height: 60px; font-size: 18px; padding: 0 30px">Chama no WhatsApp
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+<p>Tem um projeto em mente?</p>
+<a href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener noreferrer">Chama no WhatsApp
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
 </div>
 </section>
 </main>
@@ -831,6 +824,8 @@ class Component extends DCLogic {
         d1: fill('Contar o desafio: vender trilhas de aprendizado pra líderes'), d2: fill('Contar a solução: trilhas, eventos, área do aluno, checkout'), d3: fill('Resultado: inscrições, eventos, alunos') },
       { id: 'alt-marketing', n: 'Alt Marketing', tags: ['campanha', 'social'], tagList: ['Em breve'], svc: 'Campanha digital', voz: 'ousado e rápido', color: '#F84A48', text: '#212C29', pet: P.pug, ph: true, gal: [], status: 'Em breve',
         d1: 'Em breve a gente conta essa história.', d2: 'Tá no forno.', d3: 'Volta aqui daqui a pouco.' },
+      { id: 'uniqmed', n: 'Uniqmed', tags: ['site'], tagList: ['Em breve'], svc: 'Site', voz: 'limpo e confiável', color: '#76AFF3', text: '#212C29', pet: P.cat, ph: true, gal: [], status: 'Em breve',
+        d1: 'Em breve a gente conta essa história.', d2: 'Tá no forno.', d3: 'Volta aqui daqui a pouco.' },
       { id: 'mnbr-arquitetos', n: 'MNBR Arquitetos', tags: ['site'], tagList: ['Em breve'], svc: 'Site', voz: 'a gente ainda tá afinando', color: '#B1AED9', text: '#212C29', pet: P.siam, ph: true, gal: [], status: 'Em breve', by: 'feito na SELVA AGENCY',
         d1: 'Em breve a gente conta essa história.', d2: 'Tá no forno.', d3: 'Volta aqui daqui a pouco.' }
     ];
@@ -899,7 +894,7 @@ class Component extends DCLogic {
     const isCanvas = vh > 1900;
     if (isCanvas !== !!(this.state || {}).canvas) this.setState({ canvas: isCanvas });
     const pols = root.querySelector('.pols');
-    if (pols) { pols.style.setProperty('--mx', (this.mx * 26).toFixed(2)); pols.style.setProperty('--my', (this.my * 20).toFixed(2)); }
+    
     const par = root.querySelectorAll('[data-sc="par"]');
     for (let i = 0; i < par.length; i++) {
       const r = par[i].getBoundingClientRect();
