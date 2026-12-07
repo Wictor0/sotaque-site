@@ -65,52 +65,10 @@ if(/\/index\.html$|\.html$/.test(location.pathname)&&history.replaceState){histo
   requestAnimationFrame(check);
 })();
 </script>
-<style>
-#intro{position:absolute;top:0;left:0;width:100%;height:880px;z-index:80;background:#151a19;overflow:hidden;transition:opacity .45s ease}
-#intro.out{opacity:0;pointer-events:none}
-#intro .fr{position:absolute;inset:0;display:none}
-#intro .fr.on{display:block}
-#intro .fr:before{content:"";position:absolute;inset:-5%;background:var(--u) center/cover;filter:blur(28px) brightness(.9)}
-#intro .fr video{opacity:0;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
-#intro .fr video.ok{opacity:1}
-#intro .fr img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
-@media (prefers-reduced-motion:reduce){#intro{display:none}}
-</style>
-<div id="intro" aria-hidden="true">
-<div class="fr" style="--u:url(/assets/intro/Grafite.png)"><img src="/assets/intro/Grafite.png" alt=""><video muted playsinline preload="auto" src="/assets/intro/Grafite.mp4"></video></div>
-<div class="fr" style="--u:url(/assets/intro/bolha.jpg)"><img src="/assets/intro/bolha.jpg" alt=""><video muted playsinline preload="auto" src="/assets/intro/bolha.mp4"></video></div>
-<div class="fr" style="--u:url(/assets/intro/game.png)"><img src="/assets/intro/game.png" alt=""><video muted playsinline preload="auto" src="/assets/intro/game.mp4"></video></div>
-<div class="fr" style="--u:url(/assets/intro/azul.jpg)"><img src="/assets/intro/azul.jpg" alt=""><video muted playsinline preload="auto" src="/assets/intro/azul.mp4"></video></div>
-</div>
-<script>
-(function(){
-var el=document.getElementById('intro');if(!el)return;
-var skip=false;try{skip=sessionStorage.getItem('sq-intro')&&location.search.indexOf('intro')<0}catch(e){}
-if(skip||location.hash||window.matchMedia('(prefers-reduced-motion:reduce)').matches){el.remove();return}
-var fr=[].slice.call(el.querySelectorAll('.fr')),i=-1,t,over=false;
-fr.forEach(function(x){var im=new Image();im.src=x.querySelector('img').src});
-var ac=null;try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
-function clack(){if(!ac||ac.state!=='running')return;var T=ac.currentTime,n=ac.sampleRate*.05,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(var j=0;j<n;j++)d[j]=(Math.random()*2-1)*Math.pow(1-j/n,3);var s=ac.createBufferSource();s.buffer=b;var f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=1800;var g=ac.createGain();g.gain.value=.35;s.connect(f);f.connect(g);g.connect(ac.destination);s.start(T);var o=ac.createOscillator(),og=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(140,T);o.frequency.exponentialRampToValueAtTime(55,T+.09);og.gain.setValueAtTime(.3,T);og.gain.exponentialRampToValueAtTime(.001,T+.1);o.connect(og);og.connect(ac.destination);o.start(T);o.stop(T+.11)}
-function show(n){fr.forEach(function(x,k){var on=k===n;x.classList.toggle('on',on);var v=x.querySelector('video');if(v){v.addEventListener('error',function(){v.remove()},{once:true});if(on){try{v.currentTime=0;var p=v.play();if(p&&p.then)p.then(function(){v.classList.add('ok')},function(){})}catch(e){}}else v.pause()}});clack()}
-function end(){if(over)return;over=true;clearTimeout(t);try{sessionStorage.setItem('sq-intro','1')}catch(e){}
- el.classList.add('out');
- var w=document.querySelector('.wm');if(w){w.classList.remove('rp');void w.getBoundingClientRect();w.classList.add('rp')}
- setTimeout(function(){el.remove()},600)}
-function step(){i++;if(i>=fr.length){end();return}show(i);var vv=fr[i].querySelector('video'),d=vv&&!vv.error&&vv.readyState>=1&&vv.duration?vv.duration*1000:340;t=setTimeout(step,i===fr.length-1?Math.max(650,d):d)}
-function geo(){var h=document.querySelector('.hero');if(!h)return;var r=h.getBoundingClientRect();el.style.top=(r.top+window.scrollY)+'px';el.style.height=r.height+'px'}
-function start(){if(over)return;geo();window.addEventListener('resize',geo);show(0);i=0;var v0=fr[0].querySelector('video');t=setTimeout(step,v0&&!v0.error&&v0.readyState>=1&&v0.duration?v0.duration*1000:340)}
-function vready(){return [].slice.call(el.querySelectorAll('video')).every(function(v){return v.error||v.readyState>=3})}
-function wait(n){if((!document.getElementById('boot')&&(vready()||n>60))||n>120)start();else setTimeout(function(){wait(n+1)},100)}
-el.addEventListener('click',end);document.addEventListener('keydown',end);
-wait(0);
-})();
-</script>
-
-
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Archivo:wdth,wght@62..125,400..900&amp;family=Gochi+Hand&amp;family=Shrikhand&amp;family=Bagel+Fat+One&amp;family=Silkscreen:wght@400;700&amp;family=Abril+Fatface&amp;family=Archivo+Black&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Archivo:wdth,wght@62..125,400..900&amp;family=Gochi+Hand&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#212C29}
 a{color:#212C29}a:hover{color:#305A9A}
@@ -200,8 +158,6 @@ a{color:#212C29}a:hover{color:#305A9A}
 .mO,.mA,.mU,.mE{opacity:var(--src,1)}
 .in{animation:drop .95s cubic-bezier(.2,1.35,.35,1) backwards}
 .mO .in{animation-delay:.1s}.mT .in{animation-delay:.2s}.mA .in{animation-delay:.3s}.mQ .in{animation-delay:.4s}.mU .in{animation-delay:.5s}.mE .in{animation-delay:.6s}
-@keyframes drop2{0%{transform:translateY(-150%) rotate(-30deg);opacity:0}50%{opacity:1}100%{transform:none}}
-.wm.rp .in{animation:drop2 .95s cubic-bezier(.2,1.35,.35,1) backwards}
 @keyframes drop{0%{transform:translateY(-150%) rotate(-30deg);opacity:0}50%{opacity:1}100%{transform:none}}
 .ahop0 .lt{animation:hop .95s cubic-bezier(.3,1.2,.4,1) both}
 .ahop1 .lt{animation:hopb .95s cubic-bezier(.3,1.2,.4,1) both}
