@@ -412,27 +412,7 @@ a{color:#212C29}a:hover{color:#305A9A}
 .foot .fgrid > *{translate:0 calc((1 - var(--fe)) * 30px)}
 .static .stk{position:relative}
 /* grão risograph nas áreas coloridas */
-.band::after,.ctaCard::after,.pst::after{content:"";position:absolute;inset:0;background:url(/assets/grain.jpg) 0 0/380px;mix-blend-mode:multiply;opacity:.3;pointer-events:none;border-radius:inherit}
-/* divisor de cobogó */
-.pdiv{height:56px;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Crect width='56' height='56' fill='%23212C29'/%3E%3Cpath d='M28 6 34 22 50 28 34 34 28 50 22 34 6 28 22 22Z' fill='%23F5ECDC'/%3E%3Ccircle cx='28' cy='28' r='5' fill='%23F84A48'/%3E%3Cpath d='M0 0h10L0 10ZM56 0v10L46 0ZM0 56V46l10 10ZM56 56H46l10-10Z' fill='%23E5CB5A'/%3E%3C/svg%3E") 0 0/56px 56px repeat-x}
-/* Sotaques do Brasil */
-.sob{background:var(--cream);padding:72px 0 80px;--e:0}
-.sobHead{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:32px}
-.sobHead h2{font-size:clamp(44px,6vw,84px);line-height:.95;margin:0;text-transform:uppercase;color:var(--ink)}
-.sobHead p{max-width:340px;margin:0;font:600 16px/1.4 Archivo,sans-serif;color:var(--ink)}
-.psts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.pst{position:relative;overflow:hidden;border-radius:22px;padding:22px 24px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink);transition:transform .35s cubic-bezier(.2,.8,.2,1);opacity:clamp(0,calc((var(--e) * 2.2) - var(--i) * .25),1);translate:0 calc((1 - clamp(0,calc((var(--e) * 2.2) - var(--i) * .25),1)) * 40px)}
-.pst:hover{transform:translateY(-6px) rotate(-.6deg)}
-.pst .ptc{font:400 15px/1 Archivo,sans-serif;font-weight:800;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between}
-.pst .ptw{font-size:clamp(38px,4.3vw,66px);line-height:.92;text-transform:uppercase;position:relative;z-index:1}
-.pst .pth{font-size:24px;line-height:1.1;margin-bottom:4px;opacity:.85;position:relative;z-index:1}
-.pst svg.pm{position:absolute;right:-30px;top:-30px;width:190px;height:190px;opacity:.22}
-.pst.c1{background:var(--coral)}.pst.c2{background:var(--yellow)}.pst.c3{background:var(--lav)}
-.pst.c4{background:var(--sky)}.pst.c5{background:var(--orange)}.pst.c6{background:var(--cream);box-shadow:inset 0 0 0 3px var(--ink)}
-@media (min-width:981px){.sob{min-height:100vh;display:flex;align-items:center}.sob .wrap{width:100%}.pst{min-height:0;height:calc((100vh - 330px)/2)}}
-@media (max-width:980px){.psts{grid-template-columns:repeat(2,1fr)}.sobHead{flex-direction:column;align-items:start}}
-@media (max-width:700px){.sob{padding:56px 0}.psts{gap:12px}.pst{padding:16px;min-height:190px;border-radius:18px}.pst .pth{font-size:17px}.pst .ptw{font-size:32px}.pst .ptc{font-size:11px;gap:6px}.pdiv{height:40px;background-size:40px 40px}}
-@media (prefers-reduced-motion:reduce){.pst{transition:none;opacity:1;translate:none}}
+.band::after,.ctaCard::after{content:"";position:absolute;inset:0;background:url(/assets/grain.jpg) 0 0/380px;mix-blend-mode:multiply;opacity:.3;pointer-events:none;border-radius:inherit}
 .stackWrap{position:relative}
 
 /* ===== canvas (sem rolagem) ===== */
@@ -641,21 +621,6 @@ a{color:#212C29}a:hover{color:#305A9A}
 </div>
 </section>
 
-<section class="sob" id="sotaques" data-sc="in" data-theme="light" data-pbg="#F5ECDC" aria-labelledby="sob-t">
-<div class="wrap">
-<div class="sobHead"><h2 class="disp" id="sob-t">Sotaques do Brasil</h2><p>Cada canto fala de um jeito. A gente escuta, e faz a sua marca soar no tom certo.</p></div>
-<ul class="psts" style="list-style:none;padding:0;margin:0">
-<li class="pst c1" style="--i:0"><svg class="pm" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 62 38 100 50 62 62 50 100 38 62 0 50 38 38Z" fill="#212C29"/></svg><span class="ptc"><span>Pernambuco</span><span>01</span></span><span><span class="hand pth" style="display:block">Recife</span><span class="disp ptw" style="display:block">oxe!</span></span></li>
-<li class="pst c2" style="--i:1"><svg class="pm" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#212C29" stroke-width="8"/><circle cx="50" cy="50" r="20" fill="#212C29"/></svg><span class="ptc"><span>Pará</span><span>02</span></span><span><span class="hand pth" style="display:block">Belém</span><span class="disp ptw" style="display:block">égua, mano!</span></span></li>
-<li class="pst c3" style="--i:2"><svg class="pm" viewBox="0 0 100 100" aria-hidden="true"><path d="M0 50 25 0 50 50 75 0 100 50 75 100 50 50 25 100Z" fill="#212C29"/></svg><span class="ptc"><span>Bahia</span><span>03</span></span><span><span class="hand pth" style="display:block">Salvador</span><span class="disp ptw" style="display:block">ô, painho!</span></span></li>
-<li class="pst c4" style="--i:3"><svg class="pm" viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="10" width="80" height="80" fill="none" stroke="#212C29" stroke-width="8" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="12" fill="#212C29"/></svg><span class="ptc"><span>Ceará</span><span>04</span></span><span><span class="hand pth" style="display:block">Fortaleza</span><span class="disp ptw" style="display:block">vixe, macho!</span></span></li>
-<li class="pst c5" style="--i:4"><svg class="pm" viewBox="0 0 100 100" aria-hidden="true"><path d="M0 100V60L50 10l50 50v40Z" fill="#212C29"/></svg><span class="ptc"><span>Minas Gerais</span><span>05</span></span><span><span class="hand pth" style="display:block">Belo Horizonte</span><span class="disp ptw" style="display:block">uai, sô!</span></span></li>
-<li class="pst c6" style="--i:5"><svg class="pm" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C54 30 70 46 100 50 70 54 54 70 50 100 46 70 30 54 0 50 30 46 46 30 50 0Z" fill="#212C29"/></svg><span class="ptc"><span>Rio de Janeiro</span><span>06</span></span><span><span class="hand pth" style="display:block">Rio</span><span class="disp ptw" style="display:block">caraca, mermão!</span></span></li>
-</ul>
-</div>
-</section>
-<div class="pdiv" aria-hidden="true"></div>
-
 <div class="stackWrap">
 <section id="fazemos" class="svcSec stk" style="z-index: 1" data-stack="1" data-sc="in" data-theme="light" data-pbg="#F5ECDC" aria-labelledby="svc-t">
 <div class="wrap">
@@ -806,7 +771,6 @@ a{color:#212C29}a:hover{color:#305A9A}
 </div>
 
 
-<div class="pdiv" aria-hidden="true"></div>
 <section id="contato" class="cta" data-sc="par" data-theme="light" data-pbg="#F5ECDC" aria-labelledby="cta-t">
 <div class="wall" aria-hidden="true">
 <sc-for list="{{wall}}" as="t" hint-placeholder-count="60">
