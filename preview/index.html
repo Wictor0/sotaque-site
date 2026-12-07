@@ -66,8 +66,8 @@ if(/\/index\.html$|\.html$/.test(location.pathname)&&history.replaceState){histo
 })();
 </script>
 <style>
-#intro{position:fixed;inset:0;z-index:2147482000;background:#151a19;overflow:hidden;transition:transform .8s cubic-bezier(.7,0,.2,1)}
-#intro.out{transform:translateY(-101%)}
+#intro{position:absolute;top:0;left:0;width:100%;height:880px;z-index:80;background:#151a19;overflow:hidden;transition:opacity .45s ease}
+#intro.out{opacity:0;pointer-events:none}
 #intro .fr{position:absolute;inset:0;display:none}
 #intro .fr.on{display:block}
 #intro .fr:before{content:"";position:absolute;inset:-5%;background:var(--u) center/cover;filter:blur(28px) brightness(.9)}
@@ -90,15 +90,15 @@ var el=document.getElementById('intro');if(!el)return;
 var skip=false;try{skip=sessionStorage.getItem('sq-intro')&&location.search.indexOf('intro')<0}catch(e){}
 if(skip||location.hash||window.matchMedia('(prefers-reduced-motion:reduce)').matches){el.remove();return}
 var fr=[].slice.call(el.querySelectorAll('.fr')),i=-1,t,over=false;
-document.documentElement.style.overflow='hidden';
 fr.forEach(function(x){var im=new Image();im.src=x.querySelector('img').src});
 function show(n){fr.forEach(function(x,k){x.classList.toggle('on',k===n)})}
 function end(){if(over)return;over=true;clearTimeout(t);try{sessionStorage.setItem('sq-intro','1')}catch(e){}
- el.classList.add('out');document.documentElement.style.overflow='';
+ el.classList.add('out');
  var w=document.querySelector('.wm');if(w){w.classList.remove('rp');void w.getBoundingClientRect();w.classList.add('rp')}
- setTimeout(function(){el.remove()},900)}
-function step(){i++;if(i>=fr.length){end();return}show(i);t=setTimeout(step,i===fr.length-1?800:700)}
-function start(){if(over)return;show(0);i=0;t=setTimeout(step,700)}
+ setTimeout(function(){el.remove()},600)}
+function step(){i++;if(i>=fr.length){end();return}show(i);t=setTimeout(step,i===fr.length-1?650:340)}
+function geo(){var h=document.querySelector('.hero');if(!h)return;var r=h.getBoundingClientRect();el.style.top=(r.top+window.scrollY)+'px';el.style.height=r.height+'px'}
+function start(){if(over)return;geo();window.addEventListener('resize',geo);show(0);i=0;t=setTimeout(step,340)}
 function wait(n){if(!document.getElementById('boot')||n>80)start();else setTimeout(function(){wait(n+1)},100)}
 el.addEventListener('click',end);document.addEventListener('keydown',end);
 wait(0);
