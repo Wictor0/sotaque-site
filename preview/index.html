@@ -155,7 +155,7 @@ a{color:#212C29}a:hover{color:#305A9A}
 .lt{transition:transform .35s cubic-bezier(.2,1.5,.4,1)}
 .mO .lt{animation-delay:.07s}.mT .lt{animation-delay:.14s}.mA .lt{animation-delay:.21s}.mQ .lt{animation-delay:.28s}.mU .lt{animation-delay:.35s}.mE .lt{animation-delay:.42s}
 .mv{transform:translate(calc(var(--m,0) * var(--tx,0) * 1px), calc(var(--m,0) * var(--ty,0) * 1px)) rotate(calc(var(--m,0) * var(--rr,0) * 1deg));opacity:calc(1 - var(--m,0) * var(--fade,0) * 2.4);transform-box:fill-box;transform-origin:center}
-.mO,.mA,.mU,.mE{opacity:var(--src,1)}
+.mO{opacity:var(--sO,var(--src,1))}.mA{opacity:var(--sA,var(--src,1))}.mU{opacity:var(--sU,var(--src,1))}.mE{opacity:var(--sE,var(--src,1))}
 .in{animation:drop .95s cubic-bezier(.2,1.35,.35,1) backwards}
 .mO .in{animation-delay:.1s}.mT .in{animation-delay:.2s}.mA .in{animation-delay:.3s}.mQ .in{animation-delay:.4s}.mU .in{animation-delay:.5s}.mE .in{animation-delay:.6s}
 @keyframes drop{0%{transform:translateY(-150%) rotate(-30deg);opacity:0}50%{opacity:1}100%{transform:none}}
@@ -1016,6 +1016,40 @@ class Component extends DCLogic {
     this._le = { svg: svg, S: q('.pS'), O: q('.pO'), T: q('.pT'), A: q('.pA'), Q: q('.pQ'), U: q('.pU'), E: q('.pE') };
     this._cur = { S: 0, O: 0, T: 0, A: 0, Q: 0, U: 0, E: 0 };
     this._tw = {}; this._pend = {}; this._shp = {}; this._pp = {};
+    this._bl = { S: 0, O: 0, T: 0, A: 0, Q: 0, U: 0, E: 0 };
+    this._bf = {};
+    const NS = 'http://www.w3.org/2000/svg';
+    const defs = document.createElementNS(NS, 'defs');
+    'SOTAQUE'.split('').forEach((k) => {
+      const f = document.createElementNS(NS, 'filter');
+      f.setAttribute('id', 'mblur-' + k);
+      f.setAttribute('x', '-25%'); f.setAttribute('y', '-25%'); f.setAttribute('width', '150%'); f.setAttribute('height', '150%');
+      f.setAttribute('color-interpolation-filters', 'sRGB');
+      const g = document.createElementNS(NS, 'feGaussianBlur');
+      g.setAttribute('stdDeviation', '0');
+      g.setAttribute('result', 'b');
+      const m = document.createElementNS(NS, 'feColorMatrix');
+      m.setAttribute('in', 'b'); m.setAttribute('type', 'matrix');
+      m.setAttribute('values', '1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 9 -4');
+      f.appendChild(g); f.appendChild(m); defs.appendChild(f);
+      this._bf[k] = g;
+    });
+    this._bs = {};
+    'SOTAQUE'.split('').forEach((k) => {
+      const f = document.createElementNS(NS, 'filter');
+      f.setAttribute('id', 'mblurS-' + k);
+      f.setAttribute('x', '-30%'); f.setAttribute('y', '-30%'); f.setAttribute('width', '160%'); f.setAttribute('height', '160%');
+      f.setAttribute('color-interpolation-filters', 'sRGB');
+      const g = document.createElementNS(NS, 'feGaussianBlur'); g.setAttribute('stdDeviation', '0');
+      f.appendChild(g); defs.appendChild(f); this._bs[k] = g;
+    });
+    const fm = document.createElementNS(NS, 'filter');
+    fm.setAttribute('id', 'mblur-mp'); fm.setAttribute('x', '-25%'); fm.setAttribute('y', '-25%'); fm.setAttribute('width', '150%'); fm.setAttribute('height', '150%');
+    fm.setAttribute('color-interpolation-filters', 'sRGB');
+    const gm = document.createElementNS(NS, 'feGaussianBlur'); gm.setAttribute('stdDeviation', '0'); gm.setAttribute('result', 'b');
+    const mm = document.createElementNS(NS, 'feColorMatrix'); mm.setAttribute('in', 'b'); mm.setAttribute('type', 'matrix'); mm.setAttribute('values', '1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 9 -4');
+    fm.appendChild(gm); fm.appendChild(mm); defs.appendChild(fm); this._bfm = gm;
+    svg.insertBefore(defs, svg.firstChild);
     return this._le;
   }
   shape(si, k) {
@@ -1078,7 +1112,7 @@ class Component extends DCLogic {
       this._combo = combo;
       if (this._hover) return;
       keys.forEach((k, i) => {
-        const n = 6 + i;
+        const n = 3 + (i % 3);
         const seq = [];
         let prev = this._cur[k];
         for (let j = 0; j < n; j++) {
@@ -1086,17 +1120,17 @@ class Component extends DCLogic {
           if (j === n - 1) si = combo[k];
           else { while (si === prev) si = 1 + Math.floor(Math.random() * 7); }
           if (si === prev) continue;
-          seq.push({ si: si, dur: Math.round(30 + j * j * 2) });
+          seq.push({ si: si, dur: Math.round(300 + j * 40) });
           prev = si;
         }
         if (!seq.length) return;
         if (this._tw[k]) { this._rq[k] = seq; }
-        else { const f = seq.shift(); this._rq[k] = seq; this.morphTo(k, f.si, f.dur, i * 15); }
+        else { const f = seq.shift(); this._rq[k] = seq; this.morphTo(k, f.si, f.dur, i * 120); }
       });
     } else {
       this._combo = null;
       if (this._hover) return;
-      keys.forEach((k, i) => this.queueTo(k, 0, 190, i * 18));
+      keys.forEach((k, i) => this.queueTo(k, 0, 560, i * 95));
     }
   }
   resetBrand() {
@@ -1107,13 +1141,13 @@ class Component extends DCLogic {
   tickLetters(now) {
     if (this._brandLock || !this.letEls()) return;
     const keys = 'SOTAQUE'.split('');
-    if (this._hover && now - (this._lastShuf || 0) > 110) {
+    if (this._hover && now - (this._lastShuf || 0) > 190) {
       const free = keys.filter((k) => !this._tw[k]);
       if (free.length) {
         const k = free[Math.floor(Math.random() * free.length)];
         let si = this._cur[k];
         while (si === this._cur[k]) si = 1 + Math.floor(Math.random() * 7);
-        this.morphTo(k, si, 330, 0);
+        this.morphTo(k, si, 520, 0);
       }
       this._lastShuf = now;
     }
@@ -1125,8 +1159,9 @@ class Component extends DCLogic {
       if (p >= 1) {
         this._cur[k] = tw.to; delete this._tw[k];
         this.setExact(k, tw.to);
+        (this._tail = this._tail || {})[k] = performance.now() + 260; if (this._tailSoft) delete this._tailSoft[k]; this.runTail();
         if (this._rq && this._rq[k] && this._rq[k].length) { const nx = this._rq[k].shift(); this.morphTo(k, nx.si, nx.dur, 0); }
-        else if (this._pend[k] !== undefined) { const s2 = this._pend[k]; delete this._pend[k]; this.morphTo(k, s2, 160, 0); }
+        else if (this._pend[k] !== undefined) { const s2 = this._pend[k]; delete this._pend[k]; this.morphTo(k, s2, 300, 0); }
         return;
       }
       const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
@@ -1140,7 +1175,45 @@ class Component extends DCLogic {
       });
       this._le[k].setAttribute('d', d);
     });
+    const scrolling = this._sk > 0.001 && this._sk < 0.999;
+    if (!scrolling) keys.forEach((k) => {
+      const tw = this._tw[k];
+      let b = 0;
+      if (tw) {
+        const p = (now - tw.t0) / tw.dur;
+        if (p > 0 && p < 1) b = Math.max(Math.pow(Math.sin(Math.PI * p), 1.15), 0.34 * (1 - Math.min(1, p * 6)), 0.34 * (1 - Math.min(1, (1 - p) * 6)));
+      } else if (this._tail && this._tail[k] > now) {
+        b = 0.34 * Math.min(1, (this._tail[k] - now) / 260);
+      }
+      this.setBlur(k, b);
+    });
     this.layoutLetters(now);
+  }
+  runTail() {
+    if (this._tailRaf) return;
+    const step = () => {
+      this._tailRaf = 0;
+      const now = performance.now();
+      let live = false;
+      'SOTAQUE'.split('').forEach((k) => {
+        const t = this._tail && this._tail[k];
+        if (!t || this._tw[k]) return;
+        const scrolling = this._sk > 0.001 && this._sk < 0.999;
+        if (scrolling) return;
+        if (t > now) { live = true; this.setBlur(k, 0.34 * Math.min(1, (t - now) / 260), this._tailSoft && this._tailSoft[k]); }
+        else { this.setBlur(k, 0); delete this._tail[k]; if (this._tailSoft) delete this._tailSoft[k]; }
+      });
+      if (live) this._tailRaf = requestAnimationFrame(step);
+    };
+    this._tailRaf = requestAnimationFrame(step);
+  }
+  setBlur(k, b, soft) {
+    const el = this._le[k];
+    if (b < 0.03) { if (el.hasAttribute('filter')) { el.removeAttribute('filter'); this._bf[k].setAttribute('stdDeviation', '0'); this._bs[k].setAttribute('stdDeviation', '0'); } return; }
+    const g = soft ? this._bs[k] : this._bf[k];
+    g.setAttribute('stdDeviation', (b * (soft ? 5 : 6)).toFixed(2));
+    const want = 'url(#' + (soft ? 'mblurS-' : 'mblur-') + k + ')';
+    if (el.getAttribute('filter') !== want) el.setAttribute('filter', want);
   }
   destStyle(k) {
     const q = this._rq && this._rq[k];
@@ -1231,10 +1304,18 @@ class Component extends DCLogic {
     const from = this._fromSt || {};
     const fox = this._fox || {};
     const tr = (kk, f) => { const v = (fox[kk] || 0) * f; if (Math.abs(v) < 0.01) this._le[kk].removeAttribute('transform'); else this._le[kk].setAttribute('transform', 'translate(' + v.toFixed(2) + ' 0)'); };
-    if (k <= 0.001) { keys.forEach((kk) => { this.setExact(kk, from[kk] || 0); tr(kk, 1); }); return; }
-    if (k >= 0.999) { keys.forEach((kk) => { this.setExact(kk, 8); tr(kk, 0); }); return; }
+    const endTail = (kk, i) => { (this._tail = this._tail || {})[kk] = performance.now() + 320 + i * 40; this.setBlur(kk, 0.34, true); this._tailSoft = this._tailSoft || {}; this._tailSoft[kk] = true; this.runTail(); };
+    const vanish = { O: 1, A: 3, U: 5, E: 6 };
+    const fadeOf = (kk) => { const ix = vanish[kk]; if (ix === undefined) return 0; const st = ix * 0.018; const x = Math.max(0, Math.min(1, (k - 0.4 - st) / (0.4 - st))); return x * x * (3 - 2 * x); };
+    const setFade = (kk, f) => { if (vanish[kk] !== undefined) hero.style.setProperty('--s' + kk, (1 - f).toFixed(3)); };
+    if (k <= 0.001) { keys.forEach((kk, i) => { setFade(kk, 0); this.setExact(kk, from[kk] || 0); tr(kk, 1); endTail(kk, i); }); return; }
+    if (k >= 0.999) { keys.forEach((kk, i) => { setFade(kk, 1); this.setExact(kk, 8); tr(kk, 0); if (vanish[kk] === undefined) endTail(kk, i); else this.setBlur(kk, 0); }); return; }
     const sm = k * k * (3 - 2 * k);
-    keys.forEach((kk) => {
+    keys.forEach((kk, ix) => {
+      const lp = Math.max(0, Math.min(1, (k - ix * 0.035) / 0.72));
+      const fd = fadeOf(kk);
+      setFade(kk, fd);
+      this.setBlur(kk, (vanish[kk] === undefined ? 0.5 : 1) * Math.max(Math.pow(Math.sin(Math.PI * lp), 1.1) * 0.9, 0.34 * (1 - Math.min(1, k / 0.07)), vanish[kk] !== undefined ? (fd >= 1 ? 0 : Math.min(1, fd * 1.7) * 0.95) : 0.34 * (1 - Math.min(1, (1 - k) / 0.07))), true);
       tr(kk, 1 - sm);
       let d = '';
       this.pairPolys(from[kk] || 0, 8, kk).forEach((pr) => {
@@ -1262,6 +1343,11 @@ class Component extends DCLogic {
     const fin = Math.min(1, k / 0.1);
     hero.style.setProperty('--src', (1 - fin).toFixed(3));
     hero.style.setProperty('--mop', (k > 0.94 ? (1 - k) / 0.06 : fin).toFixed(3));
+    if (this.letEls() && this._bfm) {
+      const bm = k <= 0.002 || k >= 1 ? 0 : Math.max(0.6 * Math.pow(Math.sin(Math.PI * k), 1.1), 1 - fin, k > 0.9 ? (k - 0.9) / 0.1 : 0);
+      this._bfm.setAttribute('stdDeviation', (bm * 6).toFixed(2));
+      (this._mph || []).forEach((m) => { if (bm > 0.03) m.el.setAttribute('filter', 'url(#mblur-mp)'); else m.el.removeAttribute('filter'); });
+    }
     if (k <= 0.002 || k >= 1) { this._lastK = k; return; }
     if (Math.abs((this._lastK || 0) - k) < 0.0005) return;
     this._lastK = k;
