@@ -811,7 +811,7 @@ class Component extends DCLogic {
   data() {
     const P = { siam: '/assets/sticker-siames.png', pug: '/assets/sticker-pug.png', cat: '/assets/sticker-gato-preto.png', iara: '/assets/sticker-gata-cinza.png' };
     const fill = (t) => '[' + t + ']';
-    return [
+    const list = [
       { id: 'instituto-colinas', n: 'Instituto Colinas', tech: 'WordPress · Gutenberg', techLong: 'WordPress com Gutenberg puro, sem page builder', tags: ['site'], tagList: ['Site'], svc: 'Site institucional', voz: 'acolhedor e brincalhão', color: '#4BBFE8', text: '#212C29', img: '/assets/colinas1.webp', gal: ['/assets/colinas2.webp'], url: 'https://institutocolinas.com.br/', urlTxt: 'institutocolinas.com.br', status: 'No ar', alt: 'Página inicial do site do Instituto Colinas',
         d1: fill('Contar o desafio: o que o Instituto precisava comunicar e pra quem (doadores, padrinhos, comunidade de Osasco)'), d2: fill('Contar a solução: estrutura do site, tom de voz, doação e apadrinhamento em destaque'), d3: fill('Resultado: doações, acessos, depoimentos do time do Instituto') },
       { id: 'casal-corretor', n: 'Casal Corretor', tech: 'Código próprio', techLong: 'Código próprio: Next.js 15, Postgres (Drizzle) e Railway', tags: ['social', 'site'], tagList: ['Social media', 'Site'], svc: 'Social media + site', voz: 'próximo e confiável', color: '#C9A46A', text: '#212C29', img: '/assets/casal_site1.webp', gal: ['/assets/casal_site2.webp', '/assets/casal1.webp'], url: 'https://casalcorretoroficial.com.br/', urlTxt: 'casalcorretoroficial.com.br', status: 'No ar · redes rodando', alt: 'Página inicial do site do Casal Corretor',
@@ -828,6 +828,8 @@ class Component extends DCLogic {
         d1: 'Em breve a gente conta essa história.', d2: 'Tá no forno.', d3: 'Volta aqui daqui a pouco.' },
       // MNBR Arquitetos oculto por enquanto (volta quando o case estiver pronto)
     ];
+    const selva = (c) => /selva/i.test(c.by || '') ? 1 : 0;
+    return list.map((c, i) => [c, i]).sort((x, y) => selva(x[0]) - selva(y[0]) || x[1] - y[1]).map((p) => p[0]);
   }
   componentDidMount() {
     this.mx = 0; this.my = 0; this.px = 0; this.py = 0; this.tx = 0; this.ty = 0;
