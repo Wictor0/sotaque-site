@@ -697,7 +697,7 @@ a{color:#212C29}a:hover{color:#305A9A}
 <span class="rthumb" aria-hidden="true"><sc-if value="{{c.ph}}" hint-placeholder-val="{{ false }}"><span class="phc"><img src="{{c.pet}}" alt=""></span></sc-if><sc-if value="{{c.real}}" hint-placeholder-val="{{ true }}"><img src="{{c.img}}" alt=""></sc-if></span>
 <span class="rnum">{{c.num}}</span>
 <span class="rname">{{c.n}}</span>
-<span class="rmeta"><span class="rsvc">{{c.svc}}</span><sc-if value="{{c.tech}}" hint-placeholder-val="{{ true }}"><span class="rtech">{{c.tech}}</span></sc-if><span class="rvoz">sotaque: {{c.voz}}</span><sc-if value="{{c.by}}" hint-placeholder-val="{{ false }}"><span class="rby">{{c.by}}</span></sc-if><sc-if value="{{c.ph}}" hint-placeholder-val="{{ false }}"><span class="rph">em breve</span></sc-if></span>
+<span class="rmeta"><span class="rsvc">{{c.svc}}</span><sc-if value="{{c.tech}}" hint-placeholder-val="{{ true }}"><span class="rtech">{{c.tech}}</span></sc-if><span class="rvoz">sotaque: {{c.voz}}</span><sc-if value="{{c.by}}" hint-placeholder-val="{{ false }}"><span class="rby">{{c.by}}</span></sc-if><sc-if value="{{c.soon}}" hint-placeholder-val="{{ false }}"><span class="rph">em breve</span></sc-if></span>
 <span class="rarr" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></span>
 </a>
 </sc-for>
@@ -824,7 +824,7 @@ class Component extends DCLogic {
         d1: 'A Scaffold Play precisava de um site simples, intuitivo e que performasse bem. Além do site, tudo o que as pessoas preenchem nele tinha que chegar certinho numa automação no n8n, com segurança e sem perder nenhum dado.', d2: 'O design veio pronto, e a gente cuidou do desenvolvimento em WordPress puro, no Gutenberg, sem page builder. Também ligamos o site à automação no n8n. Esse foi o maior desafio do projeto.', d3: 'O site está no ar, recebe muitos acessos e já alimenta uma lista de mais de 900 inscritos na newsletter.' },
       { id: 'alt-marketing', n: 'Alt Marketing', techLong: 'em breve', tags: ['site'], tagList: ['Site', 'Em breve'], svc: 'Site novo', voz: 'ousado e rápido', color: '#F84A48', text: '#212C29', img: '/assets/alt1.webp', gal: ['/assets/alt2.webp'], status: 'Em breve', alt: 'Página inicial do site novo da Alt Marketing, com o título Ideias que ganham forma',
         d1: 'Em breve a gente conta essa história.', d2: 'Tá no forno.', d3: 'Volta aqui daqui a pouco.' },
-      { id: 'uniqmed', n: 'Uniqmed', tags: ['site'], tagList: ['Em breve'], svc: 'Site', voz: 'limpo e confiável', color: '#76AFF3', text: '#212C29', pet: P.cat, ph: true, gal: [], status: 'Em breve',
+      { id: 'uniqmed', n: 'Uniqmed', tags: ['site'], tagList: ['Site', 'Em breve'], svc: 'Site novo', voz: 'limpo e confiável', color: '#76AFF3', text: '#212C29', img: '/assets/uniqmed1.webp', gal: ['/assets/uniqmed2.webp'], status: 'Em breve', alt: 'Página inicial do site novo da Uniqmed, com o título Uma marca, diferentes possibilidades para a área da saúde',
         d1: 'Em breve a gente conta essa história.', d2: 'Tá no forno.', d3: 'Volta aqui daqui a pouco.' },
       // MNBR Arquitetos oculto por enquanto (volta quando o case estiver pronto)
     ];
@@ -946,7 +946,7 @@ class Component extends DCLogic {
       if (!this._open[i]) this._open[i] = (e) => { if (e && e.preventDefault) e.preventDefault(); this.openCase(i); };
       if (!this._enter[i]) this._enter[i] = () => { if ((this.state || {}).hov !== i) this.setState({ hov: i, pr: Math.round((this.rnd(i * 7 + Date.now() % 97) - 0.5) * 16) }); };
       const vis = flt === 'all' || c.tags.indexOf(flt) >= 0;
-      return Object.assign({}, c, { tech: c.tech || '', num: String(i + 1).padStart(2, '0'), href: '#' + c.id, real: !c.ph, ph: !!c.ph, by: c.by || '', cls: 'row' + (c.ph ? ' rsoon' : '') + (vis ? '' : ' hide') + (hov === i ? ' act' : ''), open: this._open[i], enter: this._enter[i] });
+      return Object.assign({}, c, { soon: !!(c.ph || c.status === 'Em breve'), tech: c.tech || '', num: String(i + 1).padStart(2, '0'), href: '#' + c.id, real: !c.ph, ph: !!c.ph, by: c.by || '', cls: 'row' + ((c.ph || c.status === 'Em breve') ? ' rsoon' : '') + (vis ? '' : ' hide') + (hov === i ? ' act' : ''), open: this._open[i], enter: this._enter[i] });
     });
     const peeks = D.map((c, i) => ({ real: !c.ph, ph: !!c.ph, img: c.img || '', pet: c.pet || '', color: c.color, cls: hov === i ? 'on' : '', pcls: 'phc' + (hov === i ? ' on' : '') }));
     const pp = [[34, 0, -7, 1.2], [0, 22, 6, 0.6], [44, 40, -3, 1.6], [6, 60, -9, 0.9], [52, 74, 8, 1.3]];
@@ -961,7 +961,7 @@ class Component extends DCLogic {
     const cc = D[ci];
     const cur = Object.assign({}, cc, { by: cc.by || '', techLong: cc.techLong || 'em breve', num: String(ci + 1).padStart(2, '0'), real: !cc.ph, ph: !!cc.ph, url: cc.url || '', noUrl: !cc.url, urlTxt: cc.urlTxt || '', alt: cc.alt || '', pet: cc.pet || '', gal: cc.gal || [] });
     const nxt = D[(ci + 1) % D.length];
-    const live = D.filter((c) => !c.ph).length;
+    const live = D.filter((c) => !c.ph && c.status !== 'Em breve').length;
     return {
       setRoot: this._setRoot, setPeek: this._setPeek, setSheet: this._setSheet,
       rootCls: 'stq cpage' + (st.canvas ? ' static' : '') + (st.ready ? ' ready' : ''),
