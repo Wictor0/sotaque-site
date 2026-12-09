@@ -405,6 +405,7 @@ a{color:#212C29}a:hover{color:#305A9A}
 .stk > .wrap{transform:scale(calc(1 - var(--cv,0) * .1)) translateY(calc(var(--cv,0) * 90px));transform-origin:50% 20%;opacity:calc(1 - var(--cv,0) * .6);will-change:transform}
 .stk::after{content:"";position:absolute;inset:0;background:#151B19;opacity:calc(var(--cv,0) * .62);pointer-events:none;z-index:5;border-radius:inherit}
 .over{border-radius:52px 60px 0 0 / 48px 56px 0 0;box-shadow:0 -14px 30px rgba(21,27,25,.16),0 -48px 110px rgba(21,27,25,.3)}
+#cases.over{box-shadow:none}
 .cases::before{content:"";position:absolute;left:0;right:0;top:0;height:160px;background:linear-gradient(rgba(245,236,220,.09),transparent);border-radius:inherit;pointer-events:none;z-index:1}
 .cases .casesHead{translate:0 calc((1 - var(--e)) * 60px);opacity:clamp(0, calc(var(--e) * 2.2), 1)}
 @media (min-width:981px){
