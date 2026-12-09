@@ -258,8 +258,34 @@ a{color:#212C29}a:hover{color:#305A9A}
 .card:not(.on):hover .arr{background:rgba(255,255,255,.45)}
 @media (min-width:981px){
 .svcSec{padding:112px 0 56px}
-.svc{height:clamp(360px,calc(100svh - 295px),620px)}
 }
+/* o reel */
+.rl{display:flex;gap:10px;height:clamp(360px,calc(100svh - 295px),620px)}
+.rs{position:relative;flex:1 1 0;min-width:0;border:0;padding:0;overflow:hidden;cursor:pointer;font-family:inherit;text-align:left;color:inherit;
+  border-radius:34px;background:var(--bg);will-change:flex-grow;outline-offset:4px}
+.rs:focus-visible{outline:3px dashed var(--ink)}
+.rs .num{position:absolute;left:22px;top:20px;font-family:'Anton',sans-serif;font-size:22px;opacity:.55}
+.rs .pet{position:absolute;top:auto;filter:none;transition:none;left:50%;bottom:-6%;width:var(--pw,86%);max-width:clamp(150px,calc(clamp(360px,calc(100svh - 295px),620px) - 255px),380px);transform:translateX(-50%) translateY(var(--py,0%)) rotate(var(--pr,0deg));transform-origin:50% 100%;pointer-events:none;user-select:none}
+.rs .rt{position:absolute;font-family:'Archivo',sans-serif;font-weight:800;font-stretch:125%;letter-spacing:-.03em;line-height:.95;white-space:nowrap}
+/* título vertical (fechado) */
+.rs .tv{right:20px;top:22px;writing-mode:vertical-rl;font-size:28px;opacity:var(--ov,1)}
+/* título horizontal (aberto) */
+.rs .th{left:26px;top:58px;font-size:clamp(30px,3.6vw,50px);opacity:var(--oh,0);transform:translateY(calc((1 - var(--oh,0)) * 12px))}
+.rs .d{position:absolute;left:26px;top:calc(58px + clamp(30px,3.6vw,50px) * 2 + 18px);width:min(340px,calc(100% - 52px));font-size:17px;line-height:1.45;opacity:var(--oh,0);transform:translateY(calc((1 - var(--oh,0)) * 14px))}
+.rs .plus{position:absolute;left:26px;bottom:24px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.28);display:grid;place-items:center;opacity:var(--oh,0)}
+
+@media (max-width:820px){
+  .rl{flex-direction:column;height:auto;min-height:0}
+  .rs{flex:none;height:calc(78px + var(--grow,0) * 330px);border-radius:26px}
+  .rs .tv{writing-mode:horizontal-tb;right:auto;left:22px;top:26px;font-size:24px;opacity:calc(1 - var(--oh,0))}
+  .rs .th{top:26px;font-size:28px}
+  .rs .d{top:74px;font-size:16px}
+  .rs .pet{width:210px;left:auto;right:-14px;transform:translateY(var(--py,0%)) rotate(var(--pr,0deg))}
+  .rs .num{display:none}
+  .rs .plus{display:none}
+}
+@media (prefers-reduced-motion:reduce){.rs{transition:none}}
+
 
 /* ===== cases ===== */
 .cases{color:var(--cream);background:var(--ink);padding:140px 0 170px;--e:0;--q:0;overflow:hidden}
@@ -608,34 +634,13 @@ a{color:#212C29}a:hover{color:#305A9A}
 <div class="svcHead">
 <img class="mega" src="/assets/megaphone_full.webp" alt="" aria-hidden="true">
 <h2 id="svc-t" class="wide h2" style="margin: 0">O que fazemos?</h2>
-<p class="hand swipe" style="font-size: 24px; margin: 0; transform: rotate(-4deg); align-items: center; gap: 8px">arrasta pro lado <svg width="34" height="18" viewBox="0 0 34 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9c8-4 16 3 29 0"></path><path d="M24 2l7 7-7 7"></path></svg></p>
 </div>
-<div class="svc">
-<button type="button" class="{{c0}}" aria-expanded="{{e0}}" onClick="{{p0}}" onMouseEnter="{{h0}}" onMouseLeave="{{hx}}" style="background: #F84A48; color: #151B19; --i: 0; --rz: -1.5">
-<span class="wide ct">Social<br>Media</span>
-<img class="pet" src="/assets/pet_blackcat.webp" alt="">
-<span class="cd">Linha editorial, vídeos e posts pra sua marca aparecer com a própria cara.</span>
-<span class="arr" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg></span>
-</button>
-<button type="button" class="{{c1}}" aria-expanded="{{e1}}" onClick="{{p1}}" onMouseEnter="{{h1}}" onMouseLeave="{{hx}}" style="background: #305A9A; color: #F5ECDC; --i: 1; --rz: 1">
-<span class="wide ct">Digital<br>Marketing</span>
-<img class="pet" src="/assets/pet_siamese.webp" alt="">
-<span class="cd">Anúncios e campanhas pensados pra trazer cliente de verdade.</span>
-<span class="arr" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg></span>
-</button>
-<button type="button" class="{{c2}}" aria-expanded="{{e2}}" onClick="{{p2}}" onMouseEnter="{{h2}}" onMouseLeave="{{hx}}" style="background: #E5CB5A; color: #212C29; --i: 2; --rz: -.8">
-<span class="wide ct">Graphic<br>Design</span>
-<img class="pet" src="/assets/pet_pug.webp" alt="">
-<span class="cd">Logo, paleta e tudo o que faz sua marca ser reconhecida de longe.</span>
-<span class="arr" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg></span>
-</button>
-<button type="button" class="{{c3}}" aria-expanded="{{e3}}" onClick="{{p3}}" onMouseEnter="{{h3}}" onMouseLeave="{{hx}}" style="background: #B1AED9; color: #212C29; --i: 3; --rz: 1.6">
-<span class="wide ct">Software<br>Development</span>
-<img class="pet" src="/assets/pet_iara.webp" alt="">
-<span class="cd">Sites, lojas e sistemas feitos sob medida, do código à publicação.</span>
-<span class="arr" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg></span>
-</button>
-</div>
+<div class="rl" id="rl">
+<button type="button" class="rs" style="--bg:#F84A48;color:#151B19" aria-label="Social Media"><span class="num">01</span><span class="rt tv wide">Social Media</span><span class="rt th wide">Social<br>Media</span><span class="d">Linha editorial, vídeos e posts pra sua marca aparecer com a própria cara.</span><img class="pet" src="/assets/pet_blackcat.webp" alt=""></button>
+<button type="button" class="rs" style="--bg:#305A9A;color:#F5ECDC" aria-label="Digital Marketing"><span class="num">02</span><span class="rt tv wide">Digital Marketing</span><span class="rt th wide">Digital<br>Marketing</span><span class="d">Anúncios e campanhas pensados pra trazer cliente de verdade.</span><img class="pet" src="/assets/pet_siamese.webp" alt=""></button>
+<button type="button" class="rs" style="--bg:#E5CB5A;color:#212C29" aria-label="Graphic Design"><span class="num">03</span><span class="rt tv wide">Graphic Design</span><span class="rt th wide">Graphic<br>Design</span><span class="d">Logo, paleta e tudo o que faz sua marca ser reconhecida de longe.</span><img class="pet" src="/assets/pet_pug.webp" alt=""></button>
+<button type="button" class="rs" style="--bg:#B1AED9;color:#212C29" aria-label="Software Development"><span class="num">04</span><span class="rt tv wide">Software Development</span><span class="rt th wide">Software<br>Development</span><span class="d">Sites, lojas e sistemas feitos sob medida, do código à publicação.</span><img class="pet" src="/assets/pet_iara.webp" alt=""></button>
+</div></div>
 </div>
 </section>
 
@@ -1383,6 +1388,58 @@ class Component extends DCLogic {
 var clean=function(){if(location.hash&&history.replaceState)history.replaceState(null,'',location.pathname+location.search)};
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(h&&h.charAt(0)==='#'&&h.length>1)setTimeout(clean,80)},true);
 if(location.hash.length>1){var id=decodeURIComponent(location.hash.slice(1)),t0=Date.now();(function w(){var el=document.getElementById(id),r=document.querySelector('.stq.ready');if(el&&r&&document.documentElement.scrollHeight>2500){var n=0;(function g(){var y=el.getBoundingClientRect().top+scrollY;window.scrollTo(0,y);n++;if(Math.abs(el.getBoundingClientRect().top)<6||n>14){clean()}else{setTimeout(g,300)}}())}else if(Date.now()-t0<6000){setTimeout(w,150)}else{clean()}}())}
+})();
+</script>
+<script>
+(function(){
+  var target=[0,0,0,0],cur=[0,0,0,0],vel=[0,0,0,0],locked=-1,raf=0,last=0;
+  var reel=function(){return document.getElementById('rl')};
+  var slices=function(){var r=reel();return r?[].slice.call(r.children):[]};
+  var vertical=function(){return window.matchMedia('(max-width:820px)').matches};
+  function kick(){if(!raf)raf=requestAnimationFrame(tick)}
+  function fromPointer(e){
+    var sl=slices(),vert=vertical(),p=vert?e.clientY:e.clientX;
+    sl.forEach(function(s,i){
+      var r=s.getBoundingClientRect(),c=vert?(r.top+r.height/2):(r.left+r.width/2),w=vert?r.height:r.width;
+      var d=Math.abs(p-c)/(w*1.1);target[i]=Math.max(0,1-d*d*1.1);
+    });
+    var m=0;target.forEach(function(v,i){if(v>target[m])m=i});
+    target.forEach(function(v,i){if(i!==m)target[i]=v*.3});
+    target[m]=1;kick();
+  }
+  function rest(){target=target.map(function(){return 0});if(locked>=0)target[locked]=1;kick()}
+  function tick(t){
+    raf=0;
+    var dt=Math.min(.033,last?(t-last)/1000:.016);last=t;
+    var moving=false,k=95,c=2*Math.sqrt(k)*.92;
+    slices().forEach(function(s,i){
+      var a=k*(target[i]-cur[i])-c*vel[i];
+      vel[i]+=a*dt;cur[i]+=vel[i]*dt;
+      if(Math.abs(target[i]-cur[i])>.0008||Math.abs(vel[i])>.002)moving=true;else{cur[i]=target[i];vel[i]=0}
+      var g=Math.max(0,Math.min(1.04,cur[i]));
+      s.style.flexGrow=(1+g*4.2).toFixed(3);
+      s.style.setProperty('--grow',g.toFixed(3));
+      s.style.setProperty('--oh',Math.max(0,Math.min(1,(g-.5)/.5)).toFixed(3));
+      s.style.setProperty('--ov',Math.max(0,1-g*2.4).toFixed(3));
+      s.style.setProperty('--pw',(78+g*22)+'%');
+      s.style.setProperty('--py',((1-g)*10).toFixed(1)+'%');
+      s.style.setProperty('--pr',((1-g)*(i%2?4:-4)).toFixed(1)+'deg');
+    });
+    if(moving)raf=requestAnimationFrame(tick);else last=0;
+  }
+  document.addEventListener('pointermove',function(e){
+    if(e.pointerType!=='mouse')return;
+    var r=reel();if(!r)return;
+    if(r.contains(e.target))fromPointer(e);else if(target.some(function(v){return v>0})&&locked<0)rest();
+  });
+  document.addEventListener('click',function(e){
+    var s=e.target.closest&&e.target.closest('#rl .rs');if(!s)return;
+    var i=slices().indexOf(s);locked=(locked===i)?-1:i;rest();
+  });
+  document.addEventListener('focusin',function(e){
+    var s=e.target.closest&&e.target.closest('#rl .rs');if(!s)return;
+    locked=slices().indexOf(s);rest();
+  });
 })();
 </script>
 </body>
