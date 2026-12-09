@@ -141,8 +141,12 @@ servir a raiz do projeto como `/`:
 
 ```bash
 cd ~/Projects/sotaque-site
-python3 -m http.server 8080
+python3 tools/serve.py 8080
 ```
+
+O `tools/serve.py` imita o GitHub Pages: `/preview/cases` abre sem `.html` e um
+endereço inexistente mostra o `404.html`. O `python3 -m http.server` simples não
+faz nenhuma das duas coisas.
 
 - Tela de "em breve": http://localhost:8080/ (o servidor simples não resolve
   `/cases`; use http://localhost:8080/cases.html)
