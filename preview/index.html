@@ -1378,5 +1378,12 @@ class Component extends DCLogic {
 }
 </script>
 
+<script>
+(function(){
+var clean=function(){if(location.hash&&history.replaceState)history.replaceState(null,'',location.pathname+location.search)};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(h&&h.charAt(0)==='#'&&h.length>1)setTimeout(clean,80)},true);
+if(location.hash.length>1){var id=decodeURIComponent(location.hash.slice(1)),t0=Date.now();(function w(){var el=document.getElementById(id),r=document.querySelector('.stq.ready');if(el&&r&&document.documentElement.scrollHeight>2500){var n=0;(function g(){var y=el.getBoundingClientRect().top+scrollY;window.scrollTo(0,y);n++;if(Math.abs(el.getBoundingClientRect().top)<6||n>14){clean()}else{setTimeout(g,300)}}())}else if(Date.now()-t0<6000){setTimeout(w,150)}else{clean()}}())}
+})();
+</script>
 </body>
 </html>

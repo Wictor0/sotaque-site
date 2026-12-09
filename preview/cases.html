@@ -500,7 +500,7 @@ a{color:#212C29}a:hover{color:#305A9A}
 .row:hover::before,.row:focus-visible::before{clip-path:inset(0 0 0 0 round 0)}
 .rnum{font:400 22px/1 'Anton',sans-serif;letter-spacing:.04em;transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
 .row:hover .rnum{transform:rotate(-12deg) scale(1.3)}
-.rname{display:block;font-family:'Archivo',sans-serif;font-weight:800;font-stretch:125%;letter-spacing:-.035em;font-size:clamp(34px,calc((100vw - 600px) / 10.4),76px);line-height:.95;transition:font-stretch .6s cubic-bezier(.2,1,.3,1),letter-spacing .6s,font-weight .6s}
+.rname{display:block;font-family:'Archivo',sans-serif;font-weight:800;font-stretch:125%;letter-spacing:-.035em;font-size:clamp(30px,calc((min(100vw,1320px) - 582px) / 13),72px);white-space:nowrap;line-height:.95;transition:font-stretch .6s cubic-bezier(.2,1,.3,1),letter-spacing .6s,font-weight .6s}
 .row:hover .rname{font-stretch:66%;font-weight:900;letter-spacing:-.01em}
 .rmeta{display:flex;flex-direction:column;gap:6px}
 .rsvc{font:800 15px/1.2 'Archivo',sans-serif;font-stretch:110%;text-transform:uppercase;letter-spacing:.03em}
@@ -523,7 +523,7 @@ a{color:#212C29}a:hover{color:#305A9A}
 .bar{display:flex;gap:6px;align-items:center;height:26px;padding:0 11px;background:#ECE4D6}
 .bar i{width:9px;height:9px;border-radius:50%;background:#F84A48}.bar i+i{background:#E5CB5A}.bar i+i+i{background:#5FD068}
 .bar b{flex:1;height:12px;margin-left:10px;border-radius:6px;background:rgba(33,44,41,.1)}
-.pimgs{position:relative;aspect-ratio:16/10}
+.pimgs{position:relative;aspect-ratio:1200/665}
 .pimgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.08);transition:opacity .35s,transform .6s cubic-bezier(.2,1,.3,1)}
 .pimgs img.on{opacity:1;transform:none}
 .pimgs .phc{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .35s}
@@ -612,7 +612,7 @@ a{color:#212C29}a:hover{color:#305A9A}
 .rthumb .phc{width:100%;height:100%;display:grid;place-items:center}
 .rthumb .phc img{width:38%;height:auto;transform:rotate(-8deg)}
 .rnum{position:absolute;left:12px;top:30px;z-index:2;background:var(--cream);padding:7px 9px 6px;border-radius:999px;font-size:16px}
-.rname{font-size:clamp(34px,10vw,48px);grid-column:1 / 2}
+.rname{font-size:clamp(34px,10vw,48px);grid-column:1 / 2;white-space:normal}
 .row:hover .rname{font-stretch:125%;font-weight:800;letter-spacing:-.035em}
 .rmeta{grid-column:1 / -1}
 .rarr{grid-row:2;grid-column:2;width:46px;height:46px}
@@ -852,6 +852,7 @@ class Component extends DCLogic {
     this.raf = requestAnimationFrame(loop);
     setTimeout(() => this.setState({ ready: true }), 60);
     this.fromHash();
+    if (location.hash && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
   }
   componentWillUnmount() {
     cancelAnimationFrame(this.raf);
@@ -869,7 +870,6 @@ class Component extends DCLogic {
     this._lastFocus = document.activeElement;
     document.documentElement.style.overflow = 'hidden';
     this.setState({ open: i, last: i, menu: false, hov: null });
-    if (!noHash && history.replaceState) history.replaceState(null, '', '#' + this.data()[i].id);
     setTimeout(() => { if (this.sheet) { this.sheet.scrollTop = 0; const b = this.sheet.querySelector('.sClose'); if (b) b.focus({ preventScroll: true }); } }, 80);
   }
   closeCase() {
@@ -883,7 +883,6 @@ class Component extends DCLogic {
     const st = this.state || {};
     const i = ((st.open || 0) + d + n) % n;
     this.setState({ open: i, last: i });
-    if (history.replaceState) history.replaceState(null, '', '#' + this.data()[i].id);
     if (this.sheet) this.sheet.scrollTo({ top: 0, behavior: 'smooth' });
   }
   fx() {
@@ -901,8 +900,11 @@ class Component extends DCLogic {
     }
     if (this.peek) {
       this.px += (this.tx - this.px) * 0.16; this.py += (this.ty - this.py) * 0.16;
-      this.peek.style.setProperty('--px', (this.px + 28).toFixed(1) + 'px');
-      this.peek.style.setProperty('--py', (this.py - 150).toFixed(1) + 'px');
+      const pw = 430, ph = 300, vw = window.innerWidth;
+      const nx = Math.max(12, Math.min(this.px + 28, vw - pw - 28));
+      const ny = Math.max(12, Math.min(this.py - 150, window.innerHeight - ph - 12));
+      this.peek.style.setProperty('--px', nx.toFixed(1) + 'px');
+      this.peek.style.setProperty('--py', ny.toFixed(1) + 'px');
     }
     const secs = root.querySelectorAll('[data-theme]');
     let th = 'dark';
@@ -996,5 +998,12 @@ class Component extends DCLogic {
 }
 </script>
 
+<script>
+(function(){
+var clean=function(){if(location.hash&&history.replaceState)history.replaceState(null,'',location.pathname+location.search)};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(h&&h.charAt(0)==='#'&&h.length>1)setTimeout(clean,80)},true);
+if(location.hash.length>1){var id=decodeURIComponent(location.hash.slice(1)),t0=Date.now();(function w(){var el=document.getElementById(id),r=document.querySelector('.stq.ready');if(el&&r&&document.documentElement.scrollHeight>2500){var n=0;(function g(){var y=el.getBoundingClientRect().top+scrollY;window.scrollTo(0,y);n++;if(Math.abs(el.getBoundingClientRect().top)<6||n>14){clean()}else{setTimeout(g,300)}}())}else if(Date.now()-t0<6000){setTimeout(w,150)}else{clean()}}())}
+})();
+</script>
 </body>
 </html>
