@@ -123,7 +123,7 @@ a{color:#212C29}a:hover{color:#305A9A}
 .hero{position:relative;height:880px;--o:0}
 .heroPanel{position:absolute;inset:0;background:var(--ink);color:var(--cream);clip-path:inset(0 calc(var(--o) * 28px) calc(var(--o) * 28px) round 0 0 calc(var(--o) * 56px) calc(var(--o) * 56px));display:flex;flex-direction:column;justify-content:center;align-items:center;padding:110px 40px 40px;overflow:hidden}
 .wmMove{width:min(1000px,82%)}
-.wmBtn{transform:translate(calc(var(--wx,0) * 1px), calc(var(--wy,0) * 1px)) scale(var(--ws,1));opacity:var(--hl,1);will-change:transform}
+.wmBtn{transform:translate(calc(var(--wx,0) * 1px), calc(var(--wy,0) * 1px)) scale(var(--ws,1));opacity:var(--hl,1);will-change:transform;backface-visibility:hidden}
 .wmBtn{background:none;border:0;padding:0;cursor:pointer;width:100%;display:block;color:inherit}
 .wmBtn:focus-visible{outline:3px dashed var(--yellow);outline-offset:16px}
 .wm{display:block;width:100%;height:auto;overflow:visible}
@@ -960,7 +960,7 @@ class Component extends DCLogic {
         const btn = el.querySelector('.wmBtn');
         const hl = root.querySelector('.hlogo svg');
         if (btn && hl) {
-          const mm = cl(-r.top / (r.height * 0.5));
+          const mm = cl(-r.top / (r.height * 0.26));
           const e = mm < 0.5 ? 2 * mm * mm : 1 - Math.pow(-2 * mm + 2, 2) / 2;
           const bw = btn.offsetWidth;
           const hr = hl.getBoundingClientRect();
@@ -977,7 +977,7 @@ class Component extends DCLogic {
           el.style.setProperty('--ws', ws.toFixed(4));
           el.style.setProperty('--wy', (e * (hy - cy + c * ws)).toFixed(2));
           el.style.setProperty('--wx', (e * (hx - cx)).toFixed(2));
-          const swap = mm >= 0.999 || r.bottom < hy + hr.height;
+          const swap = mm >= 0.93 || r.bottom < hy + hr.height;
           el.style.setProperty('--hl', swap ? '0' : '1');
           ho = swap ? 1 : 0;
           if (mm > 0.002 && !this._brandLock) { this.freezeLetters(); this._brandLock = true; }
@@ -1033,6 +1033,16 @@ class Component extends DCLogic {
       m.setAttribute('values', '1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 9 -4');
       f.appendChild(g); f.appendChild(m); defs.appendChild(f);
       this._bf[k] = g;
+    });
+    this._bv = {};
+    'SOTAQUE'.split('').forEach((k) => {
+      const f = document.createElementNS(NS, 'filter');
+      f.setAttribute('id', 'mblurV-' + k);
+      f.setAttribute('x', '-60%'); f.setAttribute('y', '-60%'); f.setAttribute('width', '220%'); f.setAttribute('height', '220%');
+      f.setAttribute('color-interpolation-filters', 'sRGB');
+      const g = document.createElementNS(NS, 'feGaussianBlur'); g.setAttribute('stdDeviation', '0'); g.setAttribute('result', 'b');
+      const m = document.createElementNS(NS, 'feColorMatrix'); m.setAttribute('in', 'b'); m.setAttribute('type', 'matrix'); m.setAttribute('values', '1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 255 -140');
+      f.appendChild(g); f.appendChild(m); defs.appendChild(f); this._bv[k] = g;
     });
     this._bs = {};
     'SOTAQUE'.split('').forEach((k) => {
@@ -1207,6 +1217,15 @@ class Component extends DCLogic {
     };
     this._tailRaf = requestAnimationFrame(step);
   }
+  setVanish(k, f) {
+    const el = this._le[k];
+    const inv = Math.max(1 - f, 0.0001);
+    const blur = Math.min(8 / inv - 8, 60);
+    if (f < 0.01 || blur < 0.2) { if (el.getAttribute('filter') === 'url(#mblurV-' + k + ')') el.removeAttribute('filter'); return; }
+    this._bv[k].setAttribute('stdDeviation', blur.toFixed(2));
+    const want = 'url(#mblurV-' + k + ')';
+    if (el.getAttribute('filter') !== want) el.setAttribute('filter', want);
+  }
   setBlur(k, b, soft) {
     const el = this._le[k];
     if (b < 0.03) { if (el.hasAttribute('filter')) { el.removeAttribute('filter'); this._bf[k].setAttribute('stdDeviation', '0'); this._bs[k].setAttribute('stdDeviation', '0'); } return; }
@@ -1306,16 +1325,22 @@ class Component extends DCLogic {
     const tr = (kk, f) => { const v = (fox[kk] || 0) * f; if (Math.abs(v) < 0.01) this._le[kk].removeAttribute('transform'); else this._le[kk].setAttribute('transform', 'translate(' + v.toFixed(2) + ' 0)'); };
     const endTail = (kk, i) => { (this._tail = this._tail || {})[kk] = performance.now() + 320 + i * 40; this.setBlur(kk, 0.34, true); this._tailSoft = this._tailSoft || {}; this._tailSoft[kk] = true; this.runTail(); };
     const vanish = { O: 1, A: 3, U: 5, E: 6 };
-    const fadeOf = (kk) => { const ix = vanish[kk]; if (ix === undefined) return 0; const st = ix * 0.018; const x = Math.max(0, Math.min(1, (k - 0.4 - st) / (0.4 - st))); return x * x * (3 - 2 * x); };
-    const setFade = (kk, f) => { if (vanish[kk] !== undefined) hero.style.setProperty('--s' + kk, (1 - f).toFixed(3)); };
+    const fadeOf = (kk) => { const ix = vanish[kk]; if (ix === undefined) return 0; const st = ix * 0.014; const x = Math.max(0, Math.min(1, (k - 0.04 - st) / 0.5)); return x; };
+    const setFade = (kk, f) => { if (vanish[kk] !== undefined) hero.style.setProperty('--s' + kk, (f >= 1 ? 0 : Math.pow(1 - f, 0.4)).toFixed(3)); };
     if (k <= 0.001) { keys.forEach((kk, i) => { setFade(kk, 0); this.setExact(kk, from[kk] || 0); tr(kk, 1); endTail(kk, i); }); return; }
-    if (k >= 0.999) { keys.forEach((kk, i) => { setFade(kk, 1); this.setExact(kk, 8); tr(kk, 0); if (vanish[kk] === undefined) endTail(kk, i); else this.setBlur(kk, 0); }); return; }
+    if (k >= 0.999) { keys.forEach((kk, i) => { setFade(kk, 1); this.setExact(kk, 8); tr(kk, 0); this.setBlur(kk, 0); }); return; }
     const sm = k * k * (3 - 2 * k);
     keys.forEach((kk, ix) => {
       const lp = Math.max(0, Math.min(1, (k - ix * 0.035) / 0.72));
       const fd = fadeOf(kk);
       setFade(kk, fd);
-      this.setBlur(kk, (vanish[kk] === undefined ? 0.5 : 1) * Math.max(Math.pow(Math.sin(Math.PI * lp), 1.1) * 0.9, 0.34 * (1 - Math.min(1, k / 0.07)), vanish[kk] !== undefined ? (fd >= 1 ? 0 : Math.min(1, fd * 1.7) * 0.95) : 0.34 * (1 - Math.min(1, (1 - k) / 0.07))), true);
+      if (vanish[kk] !== undefined) {
+        this.setExact(kk, from[kk] || 0);
+        tr(kk, 1);
+        this.setVanish(kk, fd);
+        return;
+      }
+      this.setBlur(kk, 0, true);
       tr(kk, 1 - sm);
       let d = '';
       this.pairPolys(from[kk] || 0, 8, kk).forEach((pr) => {
