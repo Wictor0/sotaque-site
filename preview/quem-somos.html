@@ -640,9 +640,17 @@ a{color:#212C29}a:hover{color:#305A9A}
 .qsHero .chSub{max-width:560px}
 .qsPeople{position:relative;padding:90px 0 40px}
 .qsGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:64px;align-items:end}
-.qsPair{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:0;min-height:520px}
-.qsPair img{display:block;height:auto;width:46%;max-width:300px}
-.qsPair img + img{margin-left:-4%}
+.qsPair{position:relative;min-height:520px;display:block}
+.qsPol{position:absolute;margin:0;background:#fff;padding:10px 10px 36px;box-shadow:0 10px 30px rgba(33,44,41,.18);border-radius:4px}
+.qsPol img{display:block;width:100%;height:auto}
+.qsPol.a{left:2%;top:0;width:min(330px,62%);transform:rotate(-4deg)}
+.qsPol.b{right:2%;bottom:0;width:min(360px,66%);transform:rotate(3.5deg)}
+.qsPerson img{display:block;width:100%;max-width:230px;height:auto;aspect-ratio:1;object-fit:cover;border-radius:18px;margin:0 0 16px}
+.qsPerson h3{font-size:20px;margin:0 0 12px}
+.qsLinks{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.qsLinks a{display:inline-flex;align-items:center;gap:6px;font:700 14px 'Archivo',sans-serif;color:var(--ink);text-decoration:none;border:1.5px solid rgba(33,44,41,.35);border-radius:999px;padding:8px 14px;min-height:40px;box-sizing:border-box;transition:background .2s,color .2s}
+.qsLinks a:hover{background:var(--ink);color:var(--cream)}
+@media (max-width:900px){.qsPair{min-height:430px}}
 .qsText h2{font-size:clamp(30px,3.4vw,48px);line-height:1;margin:0 0 22px}
 .qsText p{font-size:19px;line-height:1.55;margin:0 0 18px;max-width:560px}
 .qsBlocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;padding:50px 0 90px}
@@ -650,7 +658,7 @@ a{color:#212C29}a:hover{color:#305A9A}
 .qsPets{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:0 0 70px}
 .qsPets img{width:92px;height:auto}
 .qsPets p{margin:0 0 0 8px;font-size:26px;transform:rotate(-3deg)}
-@media (max-width:900px){.qsGrid{grid-template-columns:1fr;gap:30px}.qsBlocks{grid-template-columns:1fr}.qsHero{padding:130px 0 80px}.qsPair{min-height:0}}
+@media (max-width:900px){.qsGrid{grid-template-columns:1fr;gap:30px}.qsBlocks{grid-template-columns:1fr}.qsHero{padding:130px 0 80px}}
 </style>
 </helmet>
 <div class="{{rootCls}}" ref="{{setRoot}}" style="--ho: 1">
@@ -691,8 +699,8 @@ a{color:#212C29}a:hover{color:#305A9A}
 <div class="wrap">
 <div class="qsGrid">
 <div class="qsPair">
-<img src="/assets/cecilia.png" alt="Ilustração da Cecília, sócia da Sotaque">
-<img src="/assets/wictor.png" alt="Ilustração do Wictor, sócio da Sotaque">
+<figure class="qsPol a"><img src="/assets/fotos/dupla-sp.jpg" alt="Cecília e Wictor sorrindo, com a cidade de São Paulo ao fundo"></figure>
+<figure class="qsPol b"><img src="/assets/fotos/dupla-balada.jpg" alt="Cecília e Wictor rindo numa noite, com luzes verdes ao fundo"></figure>
 </div>
 <div class="qsText">
 <h2 class="wide">Como a Sotaque começou</h2>
@@ -701,8 +709,18 @@ a{color:#212C29}a:hover{color:#305A9A}
 </div>
 </div>
 <div class="qsBlocks">
-<div><h3 class="disp">Cecilia</h3><p class="fill">[Quem é, o que faz na Sotaque, de onde veio.]</p></div>
-<div><h3 class="disp">Wictor</h3><p class="fill">[Quem é, o que faz na Sotaque, de onde veio.]</p></div>
+<div class="qsPerson">
+<img src="/assets/fotos/cecilia-mar.jpg" alt="Cecília sorrindo perto do mar">
+<h3 class="disp">Cecilia</h3>
+<p class="fill">[Quem é, o que faz na Sotaque, de onde veio.]</p>
+<p class="qsLinks"><a href="https://www.linkedin.com/in/mariaceciliamds/" target="_blank" rel="noopener noreferrer">LinkedIn <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a><a href="https://www.instagram.com/mariaceeciliaa/" target="_blank" rel="noopener noreferrer">Instagram <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a></p>
+</div>
+<div class="qsPerson">
+<img src="/assets/fotos/wictor-selfie.jpg" alt="Wictor de óculos, em uma selfie">
+<h3 class="disp">Wictor</h3>
+<p class="fill">[Quem é, o que faz na Sotaque, de onde veio.]</p>
+<p class="qsLinks"><a href="https://www.linkedin.com/in/wictormelo/" target="_blank" rel="noopener noreferrer">LinkedIn <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a><a href="https://www.instagram.com/wictormannuel/" target="_blank" rel="noopener noreferrer">Instagram <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a></p>
+</div>
 <div><h3 class="disp">Como a gente trabalha</h3><p class="fill">[O processo: da conversa inicial à entrega, e o que o cliente acompanha.]</p></div>
 </div>
 <div class="qsPets" aria-label="Os mascotes de cada área">
