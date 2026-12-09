@@ -254,6 +254,7 @@ a{color:#212C29}a:hover{color:#305A9A}
 .card.on .arr{opacity:1;transition-delay:.6s}
 .card:not(.on) .arr{opacity:.9;right:16px;top:16px;width:44px;height:44px;transition-delay:0s}
 .card:not(.on) .arr svg{transform:rotate(0)}
+.arr svg{transition:transform .35s cubic-bezier(.2,1.4,.4,1)}.card.on .arr svg{transform:rotate(45deg)}
 .card:not(.on):hover .arr{background:rgba(255,255,255,.45)}
 @media (min-width:981px){
 .svcSec{padding:112px 0 56px}
@@ -330,9 +331,9 @@ a{color:#212C29}a:hover{color:#305A9A}
 /* ===== footer ===== */
 .foot{position:relative;padding:50px 24px 24px}
 .tabs{position:relative;height:60px;max-width:1392px;margin:0 auto}
-.tab{position:absolute;bottom:-1px;height:56px;border-radius:24px 30px 0 0}
+.tab{position:absolute;bottom:-30px;height:86px;border-radius:24px 30px 0 0}
 .tab.t1{left:0;width:46%;background:var(--lav)}
-.tab.t2{left:30%;right:0;background:var(--yellow);height:42px}
+.tab.t2{left:30%;right:0;background:var(--yellow);height:72px}
 .fpanel{position:relative;background:var(--ink);color:var(--cream);border-radius:0 0 34px 28px;max-width:1392px;margin:0 auto;padding:64px 56px 36px}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
 .fmark{width:100%;max-width:420px;display:block}
@@ -367,18 +368,10 @@ a{color:#212C29}a:hover{color:#305A9A}
 .skip:focus{top:12px}
 .stq a:focus-visible,.stq button:focus-visible{outline:3px solid #E5CB5A;outline-offset:3px;box-shadow:0 0 0 2px #212C29}
 .hlogo:focus-visible{opacity:1}
-.pz{position:absolute;right:90px;top:26px;width:44px;height:44px;border-radius:50%;border:2px solid currentColor;padding:0;display:grid;place-items:center;cursor:pointer;background:transparent;color:inherit;transition:transform .25s cubic-bezier(.2,1.5,.4,1),color .45s}
-.pz:hover{transform:scale(1.08)}
-.pz:active{transform:scale(.94)}
-.pz svg{width:20px;height:20px;display:block}
-@media (max-width:700px){.pz{right:64px;top:16px}}
-@media (max-width:360px){.pz{width:40px;height:40px;right:58px;top:18px}.stq .hlogo svg{width:80px}}
-.pz .ic-play{display:none}
-.paused .pz .ic-pause{display:none}.paused .pz .ic-play{display:block}
+@media (max-width:360px){.stq .hlogo svg{width:80px}}
 .paused *,.paused *::before,.paused *::after{animation-play-state:paused !important}
 @media (prefers-reduced-motion:reduce){
 .stq *,.stq *::before,.stq *::after{animation:none !important}
-.pz{display:none}
 }
 
 /* ===== seções empilhadas ===== */
@@ -401,7 +394,7 @@ a{color:#212C29}a:hover{color:#305A9A}
 .ctaMega{rotate:calc((1 - var(--ce)) * 28deg);translate:calc((1 - var(--ce)) * -50px) 0}
 .ctaTapes{translate:calc((1 - var(--ce)) * -30px) 0}
 .foot{--e:0;--fe:clamp(0, calc(var(--e) * 1.6), 1)}
-.foot .tab{translate:0 calc((1 - var(--fe)) * 60px)}
+.foot .tab{translate:0 calc((1 - var(--fe)) * 70px)}
 .foot .tab.t2{translate:0 calc((1 - var(--fe)) * 90px)}
 .foot .fpanel{translate:0 calc((1 - var(--fe)) * 70px);opacity:clamp(0, calc(var(--fe) * 2), 1)}
 .foot .fgrid > *{translate:0 calc((1 - var(--fe)) * 30px)}
@@ -496,7 +489,7 @@ a{color:#212C29}a:hover{color:#305A9A}
 .ctaEye{width:112px;right:-26px;top:-50px}
 .foot{padding:30px 10px 14px}
 .tabs{height:46px}
-.tab{height:42px}.tab.t2{height:32px}
+.tab{height:72px}.tab.t2{height:62px}
 .fpanel{padding:44px 22px 26px}
 .fgrid{grid-template-columns:minmax(0,1fr);gap:32px}
 }
@@ -525,11 +518,6 @@ a{color:#212C29}a:hover{color:#305A9A}
 <a class="hlogo" href="#topo" aria-label="Sotaque, voltar ao início">
 <svg viewBox="0 0 396 168" aria-hidden="true"><g fill="currentColor" fill-rule="evenodd"><path d="M211.259 13.9122H315.173V41.8313L204.52 42.3655H187.548C187.402 42.3655 186.724 43.0643 186.49 43.3139C183.337 46.6349 180.434 50.1351 177.468 53.7105C176.034 55.4394 174.585 57.1859 173.087 58.9382L144.828 91.979L134.665 104.748C132.808 107.079 126.458 115.391 130.342 117.297C132.927 118.569 136.882 113.994 139.115 111.411C139.232 111.276 139.345 111.146 139.452 111.023L161.945 85.1652C162.009 85.0915 162.071 85.0181 162.131 84.9464C162.517 84.4883 162.846 84.098 163.372 84.1369C163.737 84.1618 164.281 84.3116 164.74 84.7059L173.466 92.1708C171.996 103.946 172.5 110.465 178.178 121.8C169.139 132.437 159.617 142.355 149.236 151.721C139.881 160.167 127.811 164.116 115.446 162.024C110.689 161.22 106.915 159.408 102.982 156.892C95.1645 151.896 89.7084 144.393 88.3456 135.003C87.5068 129.223 86.9631 125.229 87.7117 120.722C89.8952 107.573 94.6253 99.1972 103.256 88.3749L119.614 67.8536L128.829 57.0613L141.498 42.3854H116.559C117.308 36.6898 115.561 33.1955 111.673 29.7012V13.398H168.349L181.059 5.83168e-05L212.003 0C211.837 0 212.068 0.0114424 212.558 0.035727C214.999 0.15669 223.87 0.596279 222.136 1.52749L211.259 13.9122Z"></path><path d="M179.618 120.094C176.489 114.287 174.713 107.643 174.713 100.585C174.713 95.0339 175.812 89.7395 177.803 84.9069C183.97 69.9388 198.702 59.4025 215.896 59.4025H335.699C358.443 59.4025 376.881 77.8405 376.881 100.585C376.881 110.276 373.534 119.186 367.932 126.22C368.602 126.248 369.277 126.325 369.958 126.463C375.204 127.532 379.018 131.505 380.795 136.547C382.133 140.336 383.81 143.85 387 146.326C389.586 148.337 392.376 148.372 396 149.53L384.898 167.621C379.248 168.944 373.697 164.426 371.695 159.669L367.412 149.506C365.939 146.011 362.515 145.292 359.131 146.595C352.152 149.286 344.505 148.088 339.383 142.567C339.105 142.267 338.844 141.967 338.6 141.667C337.641 141.733 336.674 141.767 335.699 141.767H215.896C201.925 141.767 189.58 134.811 182.134 124.173C181.219 122.867 180.379 121.505 179.618 120.094ZM258.576 100.335C258.576 109.157 265.727 116.309 274.549 116.309C283.371 116.309 290.523 109.157 290.523 100.335C290.523 91.5133 283.371 84.3616 274.549 84.3616C265.727 84.3616 258.576 91.5133 258.576 100.335Z"></path><path d="M30.0959 50.8316C30.0815 50.678 30.0748 50.5264 30.0753 50.3772C30.0641 46.9415 33.8839 44.7636 36.2009 48.2558C37.5287 53.3325 39.4555 57.87 41.9764 61.8685H41.9864C45.2737 69.2146 64.2234 83.2649 74.052 81.8262C74.208 81.8034 74.3617 81.7766 74.513 81.7459C76.3813 81.3664 77.8477 80.3681 77.8477 80.3681C90.3272 70.8837 103.211 59.9217 111.962 46.8132C112.17 46.4982 112.638 45.8435 112.638 45.8435C113.071 45.2387 113.501 44.6383 113.754 44.1326C114.489 42.6656 114.796 41.2145 114.796 39.8339C114.795 34.4545 110.126 30.1606 108.008 30.1606L11.6063 29.9809C5.13115 29.9664 0.703209 35.3814 0.387403 41.2566C0.377216 41.4461 0.371307 41.6361 0.369747 41.8264C0.357818 43.0889 0.355392 44.3126 0.353006 45.5158C0.349401 47.3335 0.345889 49.1043 0.309846 50.8915L0.307807 51.0138C0.253711 54.2567 0.206008 57.1165 0.284887 60.316C0.284887 63.0002 1.47303 67.1398 1.47303 67.1398C2.0421 69.3562 2.50125 70.8488 3.45468 72.9154C9.22521 85.3899 14.6164 90.4566 26.0975 97.0008L29.447 98.9127C32.6303 100.726 35.6644 101.512 38.2272 102.177C41.7046 103.079 44.3142 103.755 45.251 106.465C46.1793 109.15 44.4025 110.445 42.5055 110.284C39.9098 110.064 37.5087 109.635 35.1875 108.966L30.9645 107.753C26.8613 106.575 23.0126 104.568 19.3586 102.467C14.8959 99.9011 11.0772 96.911 7.26343 93.5515L3.25501 90.0173C2.63103 89.4682 1.55281 89.3384 1.07359 89.6479C0.689223 89.8925 0.000831668 90.8036 0.000353868 91.3501V94.9442L0.0153292 156.174C0.0153292 161.151 7.08872 167.72 11.5514 167.71L65.7125 167.617L65.716 167.616L89.8079 167.545C95.6238 167.535 100.855 163.954 105.078 160.65C83.3635 149.505 80.618 120.802 92.4034 99.8361C92.4034 99.8361 86.3627 97.1176 83.357 95.8566C81.8746 95.2166 80.4574 94.6211 79.1454 94.0707C79.1454 94.0707 71.2034 91.172 67.4524 89.8528C66.6253 89.5619 66.002 89.3478 65.7125 89.2586C65.4042 89.1634 65.095 89.0641 64.7851 88.9609C52.8892 84.9981 39.9719 75.159 34.883 63.9401C32.8863 59.752 31.294 55.3842 30.0959 50.8316Z"></path></g></svg>
 </a>
-<button type="button" class="pz" aria-pressed="{{pausedStr}}" aria-label="{{pauseAria}}" onClick="{{togglePause}}">
-<svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5" fill="currentColor"></rect><rect x="14" y="4" width="5" height="16" rx="1.5" fill="currentColor"></rect></svg>
-<svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z" fill="currentColor"></path></svg>
-<span class="sr" aria-hidden="true">pause animation</span>
-</button>
 <a class="zap" href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener noreferrer" aria-label="Conversar no WhatsApp (abre em outra aba)"><span class="zlab">bora conversar?</span>
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4a9.6 9.6 0 0 0-8.3 14.4L2.4 21.6l4.9-1.3A9.6 9.6 0 1 0 12 2.4z" fill="currentColor"></path><path d="M8.7 7.5c.3-.3.8-.3 1 .1l.9 1.7c.2.3.1.7-.1 1l-.6.6c.5 1.1 1.4 2 2.5 2.5l.6-.6c.3-.3.7-.3 1-.1l1.7.9c.4.2.4.7.1 1l-.7.8c-.6.6-1.5.8-2.3.4-2.1-1-3.8-2.7-4.8-4.8-.4-.8-.2-1.7.4-2.3z" class="hs"></path></svg></a>
 </div>
@@ -539,7 +527,7 @@ a{color:#212C29}a:hover{color:#305A9A}
 <nav class="{{ddCls}}" aria-label="Menu principal" aria-hidden="{{menuHidden}}">
 <a class="ddi" href="#fazemos" tabIndex="{{tabi}}" onClick="{{closeMenu}}"><span class="ddimg" style="background: #F84A48"><img src="/assets/pet_blackcat.webp" alt=""></span><span><span class="ddtag" style="background: #F84A48">áreas</span><span class="ddt">O que fazemos</span></span></a>
 <a class="ddi" href="#cases" tabIndex="{{tabi}}" onClick="{{closeMenu}}"><span class="ddimg" style="background: #E5CB5A"><img src="/assets/pet_pug.webp" alt=""></span><span><span class="ddtag" style="background: #E5CB5A">portfólio</span><span class="ddt">Ideias que marcam</span></span></a>
-<a class="ddi" href="#quem" tabIndex="{{tabi}}" onClick="{{closeMenu}}"><span class="ddimg" style="background: #76AFF3"><img src="/assets/pet_siamese.webp" alt=""></span><span><span class="ddtag" style="background: #76AFF3">a turma</span><span class="ddt">Quem somos</span></span></a>
+<a class="ddi" href="/preview/quem-somos" tabIndex="{{tabi}}" onClick="{{closeMenu}}"><span class="ddimg" style="background: #76AFF3"><img src="/assets/pet_siamese.webp" alt=""></span><span><span class="ddtag" style="background: #76AFF3">a turma</span><span class="ddt">Quem somos</span></span></a>
 <a class="ddi" href="#contato" tabIndex="{{tabi}}" onClick="{{closeMenu}}"><span class="ddimg" style="background: #B1AED9"><img src="/assets/pet_iara.webp" alt=""></span><span><span class="ddtag" style="background: #B1AED9">bora?</span><span class="ddt">Contato</span></span></a>
 <a class="btn ddbtn" href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener noreferrer" tabIndex="{{tabi}}">Fala com a gente
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
@@ -626,26 +614,26 @@ a{color:#212C29}a:hover{color:#305A9A}
 <button type="button" class="{{c0}}" aria-expanded="{{e0}}" onClick="{{p0}}" onMouseEnter="{{h0}}" onMouseLeave="{{hx}}" style="background: #F84A48; color: #151B19; --i: 0; --rz: -1.5">
 <span class="wide ct">Social<br>Media</span>
 <img class="pet" src="/assets/pet_blackcat.webp" alt="">
-<span class="cd">Conteúdo com propósito que conecta e engaja.</span>
-<span class="arr" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></span>
+<span class="cd">Linha editorial, vídeos e posts pra sua marca aparecer com a própria cara.</span>
+<span class="arr" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg></span>
 </button>
 <button type="button" class="{{c1}}" aria-expanded="{{e1}}" onClick="{{p1}}" onMouseEnter="{{h1}}" onMouseLeave="{{hx}}" style="background: #305A9A; color: #F5ECDC; --i: 1; --rz: 1">
 <span class="wide ct">Digital<br>Marketing</span>
 <img class="pet" src="/assets/pet_siamese.webp" alt="">
-<span class="cd">Estratégia e performance para gerar resultados.</span>
-<span class="arr" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></span>
+<span class="cd">Anúncios e campanhas pensados pra trazer cliente, não só curtida.</span>
+<span class="arr" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg></span>
 </button>
 <button type="button" class="{{c2}}" aria-expanded="{{e2}}" onClick="{{p2}}" onMouseEnter="{{h2}}" onMouseLeave="{{hx}}" style="background: #E5CB5A; color: #212C29; --i: 2; --rz: -.8">
 <span class="wide ct">Graphic<br>Design</span>
 <img class="pet" src="/assets/pet_pug.webp" alt="">
-<span class="cd">Identidades visuais que expressam essência.</span>
-<span class="arr" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></span>
+<span class="cd">Logo, paleta e tudo o que faz sua marca ser reconhecida de longe.</span>
+<span class="arr" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg></span>
 </button>
 <button type="button" class="{{c3}}" aria-expanded="{{e3}}" onClick="{{p3}}" onMouseEnter="{{h3}}" onMouseLeave="{{hx}}" style="background: #B1AED9; color: #212C29; --i: 3; --rz: 1.6">
 <span class="wide ct">Software<br>Development</span>
 <img class="pet" src="/assets/pet_iara.webp" alt="">
-<span class="cd">Soluções digitais que transformam ideias em experiências.</span>
-<span class="arr" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></span>
+<span class="cd">Sites, lojas e sistemas feitos sob medida, do código à publicação.</span>
+<span class="arr" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg></span>
 </button>
 </div>
 </div>
@@ -656,11 +644,11 @@ a{color:#212C29}a:hover{color:#305A9A}
 <div class="wrap">
 <div class="casesHead">
 <div>
-<span class="chip" style="background: #E5CB5A; color: #212C29">O que a gente faz</span>
+<span class="chip" style="background: #E5CB5A; color: #212C29">Cases</span>
 <h2 id="cases-t" class="disp mega2">Ideias<br>que marcam</h2>
 </div>
 <div style="max-width: 380px">
-<p style="font-size: 19px; line-height: 1.5; margin: 0 0 24px; color: rgba(245,236,220,.85)">Estratégias criativas que geram conexão, constroem reputação e entregam resultado.</p>
+<p style="font-size: 19px; line-height: 1.5; margin: 0 0 24px; color: rgba(245,236,220,.85)">Alguns trabalhos recentes, de sites e lojas a redes sociais.</p>
 <a class="btn light" href="/preview/cases">Ver todos os cases
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 </div>
@@ -709,19 +697,19 @@ a{color:#212C29}a:hover{color:#305A9A}
 <path d="M100 62C101 85 108 93 136 100C108 107 101 115 100 138C99 115 92 107 64 100C92 93 99 85 100 62Z" fill="#F5ECDC"></path>
 </svg>
 <img class="partner pa" src="/assets/cecilia.png" alt="Ilustração da Cecília, sócia da Sotaque"><img class="partner pb" src="/assets/wictor.png" alt="Ilustração do Wictor, sócio da Sotaque">
-<p class="hand handNote" style="margin: 0">feito por pessoas,<br>para pessoas</p>
+<p class="hand handNote" style="margin: 0">duas cabeças,<br>uma mesa</p>
 </div>
 <div class="atext">
 <span class="chip" style="background: #F84A48; color: #151B19">Quem somos</span>
-<h2 id="quem-t" class="wide h2">Criatividade com propósito.</h2>
-<p class="body">A Sotaque é uma agência de marketing que acredita em comunicação autêntica, diversa e estratégica. Aqui, cada projeto é feito com escuta, ideia e intenção.</p>
-<p class="body" style="margin-bottom: 18px">Design, conteúdo, performance e código na mesma mesa, falando a mesma língua: a da sua marca.</p>
+<h2 id="quem-t" class="wide h2">Somos a Cecilia e o Wictor.</h2>
+<p class="body">A Sotaque nasceu em Recife. A gente começa ouvindo como sua marca fala e só depois desenha, escreve e programa.</p>
+<p class="body" style="margin-bottom: 18px">Design, conteúdo, anúncio e código ficam na mesma mesa, então ninguém precisa traduzir o que o outro quis dizer.</p>
 <div class="pets" aria-label="Os mascotes de cada área">
 <img src="/assets/sticker-gato-preto.png" alt="Gato preto, mascote de Social Media">
 <img src="/assets/sticker-siames.png" alt="Gato siamês, mascote de Digital Marketing">
 <img src="/assets/sticker-pug.png" alt="Pug, mascote de Graphic Design">
 <img src="/assets/sticker-gata-cinza.png" alt="Gata cinza, mascote de Software Development">
-<a class="btn soft" href="#contato" style="margin-left: 8px">Conhecer mais</a>
+<a class="btn soft" href="/preview/quem-somos" style="margin-left: 8px">Conhecer mais</a>
 </div>
 </div>
 </div>
@@ -731,30 +719,18 @@ a{color:#212C29}a:hover{color:#305A9A}
 <div class="blane"><div class="lrow" ref="{{refL}}">
 <img class="lg tall" src="/assets/logo-colinas.svg" alt="Instituto Colinas">
 <img class="lg tall" src="/assets/logo-casal.svg" alt="Casal Corretor">
-<img class="lg" src="/assets/logo-musa.svg" alt="Musa">
-<img class="lg small" src="/assets/logo-aika.svg" alt="Aiká Body &amp; Soul">
-<img class="lg" src="/assets/logo-scaffold.svg" alt="Scaffold Play">
 <img class="lg" src="/assets/logo-alt.svg" alt="Alt.">
 <img class="lg" src="/assets/logo-uniqmed.svg" alt="Uniqmed">
 <img class="lg tall" src="/assets/logo-colinas.svg" alt="" aria-hidden="true">
 <img class="lg tall" src="/assets/logo-casal.svg" alt="" aria-hidden="true">
-<img class="lg" src="/assets/logo-musa.svg" alt="" aria-hidden="true">
-<img class="lg small" src="/assets/logo-aika.svg" alt="" aria-hidden="true">
-<img class="lg" src="/assets/logo-scaffold.svg" alt="" aria-hidden="true">
 <img class="lg" src="/assets/logo-alt.svg" alt="" aria-hidden="true">
 <img class="lg" src="/assets/logo-uniqmed.svg" alt="" aria-hidden="true">
 <img class="lg tall" src="/assets/logo-colinas.svg" alt="" aria-hidden="true">
 <img class="lg tall" src="/assets/logo-casal.svg" alt="" aria-hidden="true">
-<img class="lg" src="/assets/logo-musa.svg" alt="" aria-hidden="true">
-<img class="lg small" src="/assets/logo-aika.svg" alt="" aria-hidden="true">
-<img class="lg" src="/assets/logo-scaffold.svg" alt="" aria-hidden="true">
 <img class="lg" src="/assets/logo-alt.svg" alt="" aria-hidden="true">
 <img class="lg" src="/assets/logo-uniqmed.svg" alt="" aria-hidden="true">
 <img class="lg tall" src="/assets/logo-colinas.svg" alt="" aria-hidden="true">
 <img class="lg tall" src="/assets/logo-casal.svg" alt="" aria-hidden="true">
-<img class="lg" src="/assets/logo-musa.svg" alt="" aria-hidden="true">
-<img class="lg small" src="/assets/logo-aika.svg" alt="" aria-hidden="true">
-<img class="lg" src="/assets/logo-scaffold.svg" alt="" aria-hidden="true">
 <img class="lg" src="/assets/logo-alt.svg" alt="" aria-hidden="true">
 <img class="lg" src="/assets/logo-uniqmed.svg" alt="" aria-hidden="true">
 </div></div>
@@ -771,11 +747,11 @@ a{color:#212C29}a:hover{color:#305A9A}
 </sc-for>
 </div>
 <div class="ctaCard">
-<div class="ctaTapes disp" aria-hidden="true"><span>Ideias que conectam.</span><span>Marcas que funcionam.</span></div>
+<div class="ctaTapes disp" aria-hidden="true"><span>Tem projeto?</span><span>Chama a gente.</span></div>
 <img class="ctaEye" src="/assets/eye.webp" alt="" aria-hidden="true">
 <img class="ctaMega" src="/assets/megaphone_full.webp" alt="" aria-hidden="true">
-<h2 id="cta-t" class="wide h2" style="font-size: clamp(36px, 4.8vw, 70px)">Vamos dar o <span class="hl">próximo passo?<svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path d="M150 8 C 260 6, 296 40, 290 66 C 282 102, 190 116, 120 112 C 46 108, 4 86, 10 56 C 16 26, 80 10, 168 12 C 196 13, 218 15, 236 19" fill="none" stroke="#F84A48" stroke-width="3" stroke-linecap="round"></path></svg></span></h2>
-<p class="hand" style="font-size: 27px; line-height: 1.2; margin: 0 auto 30px; max-width: 520px">Conta pra gente sobre o seu projeto e como podemos ajudar.</p>
+<h2 id="cta-t" class="wide h2" style="font-size: clamp(36px, 4.8vw, 70px)">Bora tirar o <span class="hl">projeto do papel?<svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path d="M150 8 C 260 6, 296 40, 290 66 C 282 102, 190 116, 120 112 C 46 108, 4 86, 10 56 C 16 26, 80 10, 168 12 C 196 13, 218 15, 236 19" fill="none" stroke="#F84A48" stroke-width="3" stroke-linecap="round"></path></svg></span></h2>
+<p class="hand" style="font-size: 27px; line-height: 1.2; margin: 0 auto 30px; max-width: 520px">Manda uma mensagem contando o que você precisa. A gente responde por lá.</p>
 <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap">
 <a class="btn" href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener noreferrer" style="min-height: 60px; font-size: 18px; padding: 0 30px">Chama no WhatsApp
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
@@ -806,7 +782,7 @@ a{color:#212C29}a:hover{color:#305A9A}
 <nav class="flinks" aria-label="Rodapé">
 <a href="#fazemos">O que fazemos</a>
 <a href="/preview/cases">Cases</a>
-<a href="#quem">Quem somos</a>
+<a href="/preview/quem-somos">Quem somos</a>
 <a href="#contato">Contato</a>
 </nav>
 </div>

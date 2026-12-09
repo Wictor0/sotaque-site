@@ -325,9 +325,9 @@ a{color:#212C29}a:hover{color:#305A9A}
 /* ===== footer ===== */
 .foot{position:relative;padding:50px 24px 24px}
 .tabs{position:relative;height:60px;max-width:1392px;margin:0 auto}
-.tab{position:absolute;bottom:-1px;height:56px;border-radius:24px 30px 0 0}
+.tab{position:absolute;bottom:-30px;height:86px;border-radius:24px 30px 0 0}
 .tab.t1{left:0;width:46%;background:var(--lav)}
-.tab.t2{left:30%;right:0;background:var(--yellow);height:42px}
+.tab.t2{left:30%;right:0;background:var(--yellow);height:72px}
 .fpanel{position:relative;background:var(--ink);color:var(--cream);border-radius:0 0 34px 28px;max-width:1392px;margin:0 auto;padding:64px 56px 36px}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
 .fmark{width:100%;max-width:420px;display:block}
@@ -448,7 +448,7 @@ a{color:#212C29}a:hover{color:#305A9A}
 .ctaEye{width:112px;right:-26px;top:-50px}
 .foot{padding:30px 10px 14px}
 .tabs{height:46px}
-.tab{height:42px}.tab.t2{height:32px}
+.tab{height:72px}.tab.t2{height:62px}
 .fpanel{padding:44px 22px 26px}
 .fgrid{grid-template-columns:minmax(0,1fr);gap:32px}
 }
@@ -655,7 +655,7 @@ a{color:#212C29}a:hover{color:#305A9A}
 <nav class="{{ddCls}}" aria-label="Menu principal" aria-hidden="{{menuHidden}}">
 <a class="ddi" href="/preview/#fazemos" tabIndex="{{tabi}}" onClick="{{closeMenu}}"><span class="ddimg" style="background: #F84A48"><img src="/assets/pet_blackcat.webp" alt=""></span><span><span class="ddtag" style="background: #F84A48">áreas</span><span class="ddt">O que fazemos</span></span></a>
 <a class="ddi" href="#lista" tabIndex="{{tabi}}" onClick="{{closeMenu}}"><span class="ddimg" style="background: #E5CB5A"><img src="/assets/pet_pug.webp" alt=""></span><span><span class="ddtag" style="background: #E5CB5A">portfólio</span><span class="ddt">Todos os cases</span></span></a>
-<a class="ddi" href="/preview/#quem" tabIndex="{{tabi}}" onClick="{{closeMenu}}"><span class="ddimg" style="background: #76AFF3"><img src="/assets/pet_siamese.webp" alt=""></span><span><span class="ddtag" style="background: #76AFF3">a turma</span><span class="ddt">Quem somos</span></span></a>
+<a class="ddi" href="/preview/quem-somos" tabIndex="{{tabi}}" onClick="{{closeMenu}}"><span class="ddimg" style="background: #76AFF3"><img src="/assets/pet_siamese.webp" alt=""></span><span><span class="ddtag" style="background: #76AFF3">a turma</span><span class="ddt">Quem somos</span></span></a>
 <a class="ddi" href="/preview/#contato" tabIndex="{{tabi}}" onClick="{{closeMenu}}"><span class="ddimg" style="background: #B1AED9"><img src="/assets/pet_iara.webp" alt=""></span><span><span class="ddtag" style="background: #B1AED9">bora?</span><span class="ddt">Contato</span></span></a>
 <a class="btn ddbtn" href="https://wa.me/55XXXXXXXXXXX" tabIndex="{{tabi}}">Fala com a gente
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
@@ -748,7 +748,7 @@ a{color:#212C29}a:hover{color:#305A9A}
 <nav class="flinks" aria-label="Rodapé">
 <a href="/preview/#fazemos">O que fazemos</a>
 <a href="#lista">Cases</a>
-<a href="/preview/#quem">Quem somos</a>
+<a href="/preview/quem-somos">Quem somos</a>
 <a href="/preview/#contato">Contato</a>
 </nav>
 </div>
@@ -822,12 +822,11 @@ class Component extends DCLogic {
         d1: fill('Contar o desafio: vender produtos naturais com a mesma calma da marca'), d2: fill('Contar a solução: loja, catálogo por ritual, captura de e-mail, frete'), d3: fill('Resultado: conversão, ticket médio, vendas') },
       { id: 'scaffold-play', n: 'Scaffold Play', tech: 'WordPress · Gutenberg', techLong: 'WordPress com Gutenberg puro, sem page builder', tags: ['ecommerce', 'site'], tagList: ['E-commerce', 'Plataforma'], svc: 'Desenvolvimento do lançamento', voz: 'direto e pixelado', color: '#5FD068', text: '#212C29', img: '/assets/scaffold1.webp', gal: ['/assets/scaffold2.webp'], url: 'https://scaffoldplay.com.br/', urlTxt: 'scaffoldplay.com.br', status: 'No ar', by: 'feito na SELVA AGENCY', alt: 'Página inicial da Scaffold Play',
         d1: fill('Contar o desafio: vender trilhas de aprendizado pra líderes'), d2: fill('Contar a solução: trilhas, eventos, área do aluno, checkout'), d3: fill('Resultado: inscrições, eventos, alunos') },
-      { id: 'alt-marketing', n: 'Alt Marketing', tags: ['campanha', 'social'], tagList: ['Em breve'], svc: 'Campanha digital', voz: 'ousado e rápido', color: '#F84A48', text: '#212C29', pet: P.pug, ph: true, gal: [], status: 'Em breve',
+      { id: 'alt-marketing', n: 'Alt Marketing', techLong: 'em breve', tags: ['site'], tagList: ['Site', 'Em breve'], svc: 'Site novo', voz: 'ousado e rápido', color: '#F84A48', text: '#212C29', img: '/assets/alt1.webp', gal: ['/assets/alt2.webp'], status: 'Em breve', alt: 'Página inicial do site novo da Alt Marketing, com o título Ideias que ganham forma',
         d1: 'Em breve a gente conta essa história.', d2: 'Tá no forno.', d3: 'Volta aqui daqui a pouco.' },
       { id: 'uniqmed', n: 'Uniqmed', tags: ['site'], tagList: ['Em breve'], svc: 'Site', voz: 'limpo e confiável', color: '#76AFF3', text: '#212C29', pet: P.cat, ph: true, gal: [], status: 'Em breve',
         d1: 'Em breve a gente conta essa história.', d2: 'Tá no forno.', d3: 'Volta aqui daqui a pouco.' },
-      { id: 'mnbr-arquitetos', n: 'MNBR Arquitetos', tags: ['site'], tagList: ['Em breve'], svc: 'Site', voz: 'a gente ainda tá afinando', color: '#B1AED9', text: '#212C29', pet: P.siam, ph: true, gal: [], status: 'Em breve', by: 'feito na SELVA AGENCY',
-        d1: 'Em breve a gente conta essa história.', d2: 'Tá no forno.', d3: 'Volta aqui daqui a pouco.' }
+      // MNBR Arquitetos oculto por enquanto (volta quando o case estiver pronto)
     ];
   }
   componentDidMount() {
