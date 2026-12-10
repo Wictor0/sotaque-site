@@ -670,7 +670,7 @@ a{color:#212C29}a:hover{color:#305A9A}
 <div class="wrap">
 <span class="chip" style="background: #E5CB5A; color: #212C29">portfólio</span>
 <h1 id="ch-t" class="wide chTitle">Cada marca fala do seu <span class="co">jeito.<svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path d="M150 8 C 260 6, 296 40, 290 66 C 282 102, 190 116, 120 112 C 46 108, 4 86, 10 56 C 16 26, 80 10, 168 12 C 196 13, 218 15, 236 19" pathLength="1" fill="none" stroke="#F5ECDC" stroke-width="3" stroke-linecap="round"></path></svg></span></h1>
-<p class="chSub">Sites, lojas, redes e marcas que a gente ajudou a soar. Escolhe um e abre pra ver de perto.</p>
+<p class="chSub">Sites, redes e marcas que a gente ajudou a soar. Escolhe um e abre pra ver de perto.</p>
 <div class="chCount">
 <span class="chNum">{{liveTxt}}</span>
 <span class="chLab">cases no ar<span class="hand">+{{soonTxt}} chegando por aí</span></span>
@@ -828,8 +828,9 @@ class Component extends DCLogic {
         d1: 'Em breve a gente conta essa história.', d2: 'Tá no forno.', d3: 'Volta aqui daqui a pouco.' },
       // MNBR Arquitetos oculto por enquanto (volta quando o case estiver pronto)
     ];
-    const selva = (c) => /selva/i.test(c.by || '') ? 1 : 0;
-    return list.map((c, i) => [c, i]).sort((x, y) => selva(x[0]) - selva(y[0]) || x[1] - y[1]).map((p) => p[0]);
+    const selva = (c) => /selva/i.test(c.by || '');
+    // cases feitos em outra agência (Selva) ficam ocultos no site
+    return list.filter((c) => !selva(c));
   }
   componentDidMount() {
     this.mx = 0; this.my = 0; this.px = 0; this.py = 0; this.tx = 0; this.ty = 0;
